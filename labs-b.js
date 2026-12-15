@@ -392,7 +392,6 @@
       b.classList.add('lb-jump');
       [1,1.5,1.2].forEach((v,n)=>later(()=>api.tone(hz*v,.15,.15),n*120));
       guideZoo();
-      if(api.audible())api.speak('wild'+i);
       msg.textContent=`${name} vừa chào em! Đã gặp ${visited.size} trong 3 bạn.`;
       if(visited.size===3){
         finished=true;

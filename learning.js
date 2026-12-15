@@ -217,7 +217,7 @@ const cues = {
  ],
  "zoo0": [
   "Hà Mã đang ở trong hồ.",
-  "Chạm vào Hà Mã để nghe lời chào."
+  "Chạm vào Hà Mã để bạn ấy chào em."
  ],
  "zoo1": [
   "Sư Tử chờ em kìa!",
@@ -238,18 +238,6 @@ const cues = {
  "goto2": [
   "Còn bạn ở rừng tre.",
   "Chạm nút Rừng tre để gặp Gấu Đỏ."
- ],
- "wild0": [
-  "Ùm! Mình là Hà Mã.",
-  "Xin chào bạn nhé!"
- ],
- "wild1": [
-  "Gừ gừ! Mình là Sư Tử.",
-  "Xin chào bạn!"
- ],
- "wild2": [
-  "Chào bạn! Mình là Gấu Đỏ.",
-  "Mình rất vui được gặp bạn!"
  ],
  "gate00": [
   "Trước khi lên đường, Mây cần làm gì?",

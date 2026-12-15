@@ -1,19 +1,15 @@
 /* Keep the verb, the object and the example close together. */
 :root{--kid-size:clamp(17px,1.35vw,21px);--kid-ink:#103d63;--kid-turquoise:#04604f}
-.kid-hear,.kid-show{
+.kid-show{
  display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;min-height:46px;padding:9px 15px;
- border:2px solid #136d71;border-radius:26px;box-shadow:0 3px #126661,inset 0 -3px #bcf3e8;
- background:linear-gradient(#f2fffd,#d7fff6);color:#0c5955;font:950 17px/1.05 var(--font);white-space:nowrap;transition:translate .15s
+ border:2px solid #664896;border-radius:26px;box-shadow:0 3px #563985,inset 0 -3px #d7c4fa;
+ background:linear-gradient(#f9f5ff,#ede6ff);color:#573487;font:950 17px/1.05 var(--font);white-space:nowrap;transition:translate .15s
 }
-.kid-hear .ico,.kid-show .ico{width:25px;height:25px}
-.kid-show{color:#573487;background:linear-gradient(#f9f5ff,#ede6ff);border-color:#664896;box-shadow:0 3px #563985,inset 0 -3px #d7c4fa}
-.kid-hear[aria-pressed=true]{background:#156c62;color:white;border-color:#083e41;box-shadow:0 3px #083e41}
-.kid-hear[aria-pressed=true] svg{color:#ecfffc;animation:listen 1s ease-in-out infinite}
+.kid-show .ico{width:25px;height:25px}
 .kid-show:disabled{opacity:.4}
-@keyframes listen{50%{scale:.8}}
-@media(hover:hover){button:is(.kid-hear,.kid-show):not(:disabled):hover{translate:0 -2px;filter:brightness(1.025)}}
+@media(hover:hover){button.kid-show:not(:disabled):hover{translate:0 -2px;filter:brightness(1.025)}}
 .kid-controls{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px}
-.kid-hear:active,.kid-show:active{translate:0 2px}
+.kid-show:active{translate:0 2px}
 #kid-finger{position:fixed;pointer-events:none;z-index:14;width:49px;height:55px;transform:translate(-35%,-12%) rotate(-18deg);filter:drop-shadow(0 3px 1px #19344b55)}
 #kid-finger .ico{width:100%;height:100%;animation:finger .98s ease-in-out infinite}
 #kid-finger.reverse{transform:translate(-67%,-13%) scaleX(-1) rotate(-18deg)}
@@ -80,8 +76,6 @@ body .lb-toggle.kid-ring{outline-offset:1px;box-shadow:0 0 0 5px #ffffffc9!impor
 #lab[inert] .lb-script{justify-content:center}
 .speech-actions{display:flex;align-items:center;gap:13px;flex:none}
 .speech .speech-actions .ico{flex:none}
-.speech .kid-hear{min-height:2.6em;padding:.54em .8em;gap:.36em;font-size:1em}
-.speech .kid-hear .ico{width:1.4em;height:1.4em}
 .speech .speech-actions button.primary{padding:.55em .88em}
 .speech div:not(.speech-actions){max-width:19em}
 #play .flight h3{font-size:clamp(24px,2.18vw,33px);line-height:1.24;max-width:32em}
@@ -90,7 +84,6 @@ body .lb-toggle.kid-ring{outline-offset:1px;box-shadow:0 0 0 5px #ffffffc9!impor
 #play .verdict{font-size:clamp(17px,1.34vw,20px)}
 #play .verdict p{text-wrap:pretty}
 #play .verdict.hint{font-weight:850}
-#play .celebration .kid-hear{margin:10px 6px 0;font-size:16px;min-height:42px;padding:7px 12px}
 #play .celebration .gear-gift{min-height:42px;vertical-align:middle}
 #play .memory-screen{width:100%}
 #play.memory-screen .play-inner{max-width:760px}
@@ -112,7 +105,6 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
 .count-box.full{rotate:0deg}
 .book .manual-body{font-size:18px}
 .book .manual .read p{font-size:18px;line-height:1.5}
-.book .manual .read .kid-hear{float:right;margin:0 0 8px 14px;font-size:16px}
 .book .manual .read .visual{clear:both}
 .book .manual .book-practice{margin:0 auto 15px;display:flex}
 .book .manual-body .chapter h3{font-size:1.42em}
@@ -149,12 +141,12 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
  #play .island-thumb{width:54px}
  #play .game-head h2{font-size:clamp(21px,5.7vw,27px)}
  #play .overline{font-size:12px;margin-bottom:3px}
- .kid-controls{grid-column:1/-1;justify-self:stretch;margin:0;display:flex;gap:10px}
- .kid-controls button{min-height:39px;padding:7px 14px;font-size:16px;flex:1}
+ #play.lab-screen .game-head{grid-template-columns:46px minmax(0,1fr) auto;gap:6px 8px}
+ #play.lab-screen .island-thumb{width:46px}
+ #play.lab-screen .game-head h2{text-wrap:balance;line-height:1.09}
+ .kid-controls{justify-self:end;margin:0}
+ .kid-controls button{min-height:42px;padding:8px 11px;gap:5px;font-size:16px}
  .kid-controls button .ico{width:21px;height:21px}
- #play:is(.quiz-screen,.memory-screen) .game-head{grid-template-columns:auto minmax(0,1fr) auto}
- #play:is(.quiz-screen,.memory-screen) .kid-controls{grid-column:3;align-self:center}
- #play:is(.quiz-screen,.memory-screen) .kid-controls button{padding:8px 11px;font-size:15px;gap:5px}
  #play .play-nav{margin-bottom:11px}.play-tools{gap:7px}
  #play .play-nav .round{min-height:41px;height:41px;width:41px;min-width:41px}
  #play .play-nav .sky-btn{font-size:15px;gap:5px;padding:0 11px}
@@ -215,20 +207,14 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
  #play .flight .choice .answer{border-radius:14px}
  #play .flight .choices{align-items:stretch}
  #play .flight .choice .answer{flex:1}
- .celebration .kid-hear{margin:10px auto 0}
  .memory-play>.little-picture{padding:4px;height:185px}
  .count-scene{height:auto;min-height:230px;flex-direction:column;gap:22px;padding:16px 8px 19px}
  .count-box{padding:10px;gap:8px}
  .count-tag{padding:4px 12px;font-size:20px}
  .book .manual-body,.book .manual .read p{font-size:17px}
- .book .manual .read .kid-hear{font-size:15px;min-height:38px;padding:6px 10px;gap:5px}
- .book .manual .read .kid-hear svg{width:19px;height:19px}
  #guide{max-width:99%;width:99%;bottom:1.75%;left:.5%}
  .speech{gap:6px;padding:.65em .8em .85em 1.4em}
  .speech-actions{gap:5px}
- .speech .speech-actions .kid-hear{min-height:38px;height:38px;width:39px;padding:0}
- .speech .speech-actions .kid-hear .ico{width:21px;height:21px}
- .speech .kid-hear span{display:none}
  .speech div:not(.speech-actions){max-width:12em}
  .speech .speech-actions button.primary{font-size:1.16em;padding:.62em .66em}
  #guide .guide-rong{width:min(21.5cqw,11.4cqh)}
@@ -242,11 +228,13 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
  #play .board{padding:0 9px 17px}
  #play .game-head h2{font-size:20px}
  #play .game-head{grid-template-columns:44px 1fr}
+ #play.lab-screen .game-head{grid-template-columns:minmax(0,1fr) auto}
+ #play.lab-screen .island-thumb{display:none}
+ .kid-controls button{padding:8px 9px;font-size:15px}
  #play .island-thumb{width:44px}
  #play .kid-guide .kid-may{display:none}
  #play .kid-guide{padding:8px 10px}
  .speech .speech-actions button.primary{font-size:13px}
- .speech .speech-actions .kid-hear{width:34px;height:34px;min-height:34px}
  #guide .guide-rong{width:18cqw}
  #play .flight h3{font-size:20px}
  #play .flight .choice .answer{font-size:15px;padding:7px 3px}
@@ -259,7 +247,7 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
  #lab .dr-controls button{font-size:13px}
 }
 @media print{
- #kid-finger, .book .manual .read .kid-hear, .book-practice{display:none!important}
+ #kid-finger, .book-practice{display:none!important}
  .book .manual .read p,.book .manual-body,.large .book .manual .read p{font-size:11pt}
  .book .read .visual{clear:both}
 }
@@ -274,7 +262,6 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
 #play .try-string>div{display:flex;gap:9px;margin-top:7px}
 #play .try-string button{font-size:16px;margin:0;min-height:42px;padding:6px;flex:1;line-height:1.16}
 #play .try-string button.struck{background:#c2fff0;border-color:#178067}
-#play.result-screen .kid-controls{display:none}
 @media(max-width:740px),(max-aspect-ratio:1/1){
  #play .verdict.hint{gap:7px;padding:12px 9px 15px}
  #play .verdict.hint .little-picture{height:78px}

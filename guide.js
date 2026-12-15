@@ -1,36 +1,10 @@
 'use strict';
-// Lời đọc được tạo sẵn bằng tiếng Việt. Không cần quyền micro hay dịch vụ đọc trực tuyến.
-const earSVG='<svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-2a11 11 0 0 1 22 0v3"/><rect x="2" y="13" width="7" height="11" rx="3" fill="#7ae5d8"/><rect x="19" y="13" width="7" height="11" rx="3" fill="#7ae5d8"/><path d="M13 13v6l5-3Z" fill="currentColor" stroke-width="1"/></svg>';
 const handSVG='<svg class="ico" viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="#553680" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-3-3m10 0V1m7 8 4-4" stroke="#8a4cb1"/><path d="M12 25V12a3.7 3.7 0 1 1 7 0v7q5-3 7 1 5-2 6 3 6-1 5 6c0 9-6 12-14 12-6 0-10-3-13-7L3 25q-3-6 3-6l6 6Z" fill="#ffe391"/><path d="M18 17v6m8-4v5m6-1v3"/><path d="M16 34q8 5 15-1" stroke="#efaa4b"/></svg>';
-const earButton=(key='now',title='Nghe')=>`<button type="button" class="kid-hear" data-read="${key}" aria-label="${title}" title="${title}" aria-pressed="false">${earSVG}<span>${title}</span></button>`;
 const handButton=()=>`<button type="button" data-point class="kid-show" title="Mây chỉ chỗ cần chạm">${handSVG}<span>Chỉ em</span></button>`;
-const speechKit=(()=>{
- let current=null, by=null, turn=0, readKey='', target=null, hint=null, fly=0, pointTo=null;
+const handGuide=(()=>{
+ let cueId='', target=null, hint=null, fly=0, pointTo=null;
  const marker=document.createElement('div');
  marker.id='kid-finger';marker.setAttribute('aria-hidden','true');marker.innerHTML=handSVG;marker.hidden=true;document.body.append(marker);
- function hush(){
-   turn++;
-   if(current){current.pause();current.onended=current.onerror=null;current=null}
-   if(by){by.setAttribute('aria-pressed','false');by.querySelector('span').textContent=by.getAttribute('aria-label');by=null}
-   document.documentElement.classList.remove('speaking');
- }
- function speak(name,button){
-   const again=button&&button===by&&current;
-   hush();if(again||!name)return;
-   const my=turn;
-   const url=typeof classAudio!=='undefined'?classAudio[name]:'voice/'+name+'.mp3';
-   if(!url){notice('Mình chưa nghe được. Đọc dòng chữ cạnh hình nhé!');return}
-   const audio=new Audio(url);current=audio;
-   if(button){
-     by=button;button.setAttribute('aria-pressed','true');
-     button.querySelector('span').textContent='Dừng';
-   }
-   document.documentElement.classList.add('speaking');
-   const end=()=>{if(my===turn)hush()};
-   const failed=()=>{if(my!==turn)return;hush();notice('Chưa phát được tiếng. Em chạm Nghe để thử lại nhé!')};
-   audio.onended=end;audio.onerror=failed;
-   audio.play().catch(failed);
- }
  function hide(){
    cancelAnimationFrame(fly);marker.hidden=true;
    if(pointTo)pointTo.classList.remove('kid-ring');
@@ -63,7 +37,7 @@ const speechKit=(()=>{
    pointTo=x;x.classList.add('kid-ring');marker.hidden=false;locate();
  }
  function guide(id,selector,assist=null,auto=false){
-   hide();readKey=id;target=selector;hint=assist;
+   hide();cueId=id;target=selector;hint=assist;
    const label=document.querySelector('#play .kid-words');
    const cue=cues[id];
    if(label&&cue){
@@ -72,34 +46,22 @@ const speechKit=(()=>{
    }
    const btn=document.querySelector('#play [data-point]');
    if(btn)btn.disabled=!selector;
-   if(auto&&selector)requestAnimationFrame(()=>{if(readKey===id&&target===selector&&!document.querySelector('dialog[open]'))point(false)});
+   if(auto&&selector)requestAnimationFrame(()=>{if(cueId===id&&target===selector&&!document.querySelector('dialog[open]'))point(false)});
  }
  function end(){
-   hide();hush();readKey='';target=null;hint=null;
+   hide();cueId='';target=null;hint=null;
  }
- // Proximity to the action matters. Stop narration as soon as the child starts playing.
  document.addEventListener('click',e=>{
    const b=e.target.closest('button');
    if(!b)return;
-   if(b.hasAttribute('data-read')){
-     const key=b.dataset.read==='now'?readKey:b.dataset.read;
-     speak(key,b);return;
-   }
-   hush();
    if(b.hasAttribute('data-point')){point();return}
    hide();
  },true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.code==='Space'&&!e.target.closest?.('button')){hide();hush()}},true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
- document.addEventListener('close',hush,true);
- return {speak,guide,end,hush,point,hide,playing:()=>!!current};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.code==='Space'&&!e.target.closest?.('button'))hide()},true);
+ return {guide,end,point};
 })();
 function lessonBar(){
  return `<div class="kid-guide"><img class="kid-may" src="${heroPath()}" alt=""><div class="kid-words" role="status" aria-live="polite"></div></div>`;
-}
-function changeReading(key){
- const btn=document.querySelector('#play .kid-hear');
- if(btn){btn.dataset.read=key;btn.setAttribute('aria-label','Nghe');if(btn.getAttribute('aria-pressed')==='false')btn.querySelector('span').textContent='Nghe'}
 }
 // The drawing lets a child point to what they see, with no dependency on an emoji font.
 function littlePicture(kind){
@@ -132,8 +94,6 @@ function littlePicture(kind){
 function finishLab(id,ticket){
  if(ticket!==playGeneration||$('#kid-finished'))return;
  const line=['','Dây rung thì em nghe tiếng đàn.','Cả 4 máy đã sáng!','Em đã thắp đủ 5 đèn!','Rô-bốt tới cờ rồi!','Gấu Đỏ chào đúng lúc rồi!','Em đã tìm đủ 5 bạn ma!','Cả 3 bạn đã chào em!','Cổng mở rồi. Mây về nhà được rồi!'][id];
- const key=id===8?'gateend':id===2?'powerok':'card'+id;
- if(id!==7)speechKit.hush();
  $('#lab').inert=true;
  const go=document.createElement('div');
  go.id='kid-finished';go.className='kid-finish';
@@ -145,11 +105,10 @@ function finishLab(id,ticket){
    if([2,3,4].includes(id)){memoryGame(id);return}
    markPlayed(id);
  };
- changeReading(key);
- speechKit.guide(key,'[data-act="keep"]');
+ handGuide.guide(null,'[data-act="keep"]');
  const follow=go.querySelector('button');follow.focus({preventScroll:true});
  if(go.getBoundingClientRect().bottom>innerHeight-16)go.scrollIntoView({block:'end',behavior:state.calm?'instant':'smooth'});
- if(id===7&&speechKit.playing())burst(follow);else apiCelebrate(follow);
+ apiCelebrate(follow);
 }
 function apiCelebrate(target){sfx('good');burst(target)}
 function markPlayed(id){
@@ -168,27 +127,21 @@ function memoryGame(id){
  const go=$('.memory-go');go.onclick=()=>markPlayed(id);
  let n=0;
  if(count){
-  changeReading('card2');const button=$('.put-star');
+  const button=$('.put-star');
   button.onclick=()=>{
    if(n===3)return;
    const st=$$('.count-stars img')[n++];st.classList.add('saved');
    $('.count-tag b').textContent=n;
    tone([392,494,659][n-1],.36,.4);burst(st);
-   const [a,b]=cues['box'+n];changeReading('box'+n);
+   const [a,b]=cues['box'+n];
    $('.memory-caption').innerHTML=`<strong>${n-1} + 1 = ${n} · ${a}</strong><p>${b}</p>`;
    if(n===3){
     button.hidden=true;go.hidden=false;
     $('.count-box').classList.add('full');go.focus({preventScroll:true});
    }
   };
- }else changeReading(theme);
+ }
 }
-function afterQuizChoice(qid,value,button){
- const key=value===questions[qid][3]?'why'+qid:'hint'+qid;
- changeReading(key);
-}
-
-
 // Let a child repeat the experiment without leaving the question.
 let stopDemo;
 function quietDemo(){
@@ -207,7 +160,6 @@ function showQuizHint(box,qid,again){
  </div>`:quizDrawing(kind);
  box.className='verdict hint';
  box.innerHTML=`<p>${again?'<b>Thử lại nhé!</b> ':''}${clues[qid]}</p>${picture}`;
- changeReading('hint'+qid);
  if(pair){
   const line=box.querySelector('.sample-line');
   box.querySelectorAll('[data-demo]').forEach((b,i)=>b.onclick=()=>{

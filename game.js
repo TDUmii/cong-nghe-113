@@ -96,7 +96,7 @@ function music(){
  if(!state.music||!state.sound)return;
  const tune=[392,0,494,587,659,0,587,0,440,0,523,659,784,0,659,587,494,0,587,740,784,0,880,0,784,659,587,0,494,440,392,0];
  musicTimer=setInterval(()=>{
-   if(document.hidden||!audio||speechKit.playing()||activeLab===1||activeLab===4)return;
+   if(document.hidden||!audio||activeLab===1||activeLab===4)return;
    let i=melodyIndex++%tune.length;if(tune[i])tone(tune[i],.39,.125);
    if(i%4===0)tone([196,165,175,220,165,196,220,196][i/4],.55,.09,0,'triangle');
  },300);
@@ -149,11 +149,11 @@ function paintMap(){
   return `<button data-isle="${i}" class="isle ${done?'won':i===next?'next':''}" aria-label="Đảo ${i}, ${names[i]}${done?', đã nhận sao':''}"><img class="isle-art" src="assets/dao-${i}.svg" alt="">${i===next?arrow:''}<span class="sign"><b>${done?star:i}</b>${names[i]}</span></button>`
  });
  const resume=state.lab.length||state.wins.length||state.active!==1||state.stage>1;
- $('#guide').innerHTML=`<button class="guide-rong" data-act="closet" aria-label="Tủ đồ của Mây" title="Tủ đồ của Mây">${dragon()}<span>${icon('coat')}</span></button><div class="speech"><div><strong>${next?(resume?'Bay tiếp cùng Mây!':'Mình là Mây!'):'Đủ 8 sao rồi!'}</strong>${next?(resume?`Đảo ${next} · ${names[next]}`:'Cùng tìm 8 ngôi sao nhé!'):'Xem lại hành trình nào.'}</div><div class="speech-actions">${earButton(!next?'cta2':resume?'cta1':'cta0')}<button class="primary" data-act="begin">${next?(resume?'Chơi tiếp':'Bắt đầu'):'Thành tích'} ${icon(next?'play':'next')}</button></div></div>`;
+ $('#guide').innerHTML=`<button class="guide-rong" data-act="closet" aria-label="Tủ đồ của Mây" title="Tủ đồ của Mây">${dragon()}<span>${icon('coat')}</span></button><div class="speech"><div><strong>${next?(resume?'Bay tiếp cùng Mây!':'Mình là Mây!'):'Đủ 8 sao rồi!'}</strong>${next?(resume?`Đảo ${next} · ${names[next]}`:'Cùng tìm 8 ngôi sao nhé!'):'Xem lại hành trình nào.'}</div><div class="speech-actions"><button class="primary" data-act="begin">${next?(resume?'Chơi tiếp':'Bắt đầu'):'Thành tích'} ${icon(next?'play':'next')}</button></div></div>`;
  place();
 }
 function stopGame(){
- speechKit.end();
+ handGuide.end();
  playGeneration++;if(typeof cleanup==='function')cleanup();cleanup=null;activeLab=0;round=null;
 }
 function home(){
@@ -168,8 +168,8 @@ function openGame(id,replay=false){
  if(!state.wins.includes(id))state.active=id;save();
  screen(id,`<div class="game-body" id="lab"></div>`,'lab-screen');
  cleanup=window.labs[id]($('#lab'),{
-  sfx,tone,burst,renderNote,playNote,coach:(...args)=>{if(ticket===playGeneration)speechKit.guide(...args)},
-  point:speechKit.point, speak:speechKit.speak, audible:()=>state.sound,hero:heroPath(),startStage:replay||state.wins.includes(8)?1:state.stage,
+  sfx,tone,burst,renderNote,playNote,coach:(...args)=>{if(ticket===playGeneration)handGuide.guide(...args)},
+  point:handGuide.point, audible:()=>state.sound,hero:heroPath(),startStage:replay||state.wins.includes(8)?1:state.stage,
   stage:n=>{if(ticket===playGeneration){state.stage=n;save()}},
   win:()=>{
    if(ticket!==playGeneration)return;
@@ -179,10 +179,10 @@ function openGame(id,replay=false){
  });
 }
 function screen(id,body,mode,title=missions[id]){
- speechKit.end();map.hidden=true;play.hidden=false;play.className=mode;play.dataset.id=id;
+ handGuide.end();map.hidden=true;play.hidden=false;play.className=mode;play.dataset.id=id;
  play.innerHTML=`<div class="play-nav"><button class="sky-btn" data-act="home">${icon('map')} Bản đồ</button><div class="play-tools">${mode==='lab-screen'||mode==='quiz-screen'&&id?`<button class="tool round restart" data-act="restart" aria-label="Chơi lại đảo này" title="Chơi lại đảo này">${icon('replay')}</button>`:''}${tools()}</div></div>
  <div class="play-inner"><div class="board"><header class="game-head"><div class="island-thumb"><img src="assets/dao-${id||1}.svg" alt=""></div><div><div class="overline">${id?'ĐẢO '+id+' / 8 · '+names[id]:'CÔNG NGHỆ 113'}</div><h2 tabindex="-1" id="game-title">${title}</h2></div>
- <div class="kid-controls">${earButton()}${mode==='lab-screen'?handButton():''}</div>
+ ${mode==='lab-screen'?`<div class="kid-controls">${handButton()}</div>`:''}
  </header>${body}</div></div>`;
  window.scrollTo(0,0);$('#game-title').focus({preventScroll:true});
 }
@@ -232,13 +232,11 @@ function ask(){
   </div></div>
   <div class="verdict" role="status"><p>Chạm vào bóng em chọn.</p><button class="secondary" data-act="clue">Mây gợi ý</button></div>
  </div>`,'quiz-screen',practice?'Cùng ôn lại':'Đố vui cùng Mây');
- changeReading('q'+qid);
 }
 function answer(value,btn){
  if(!round||round.locked||btn.disabled)return;
  const qid=round.ids[round.idx],q=questions[qid],ok=value===q[3];
  const feedback=$('.verdict');
- afterQuizChoice(qid,value,btn);
  if(!round.practice&&!(qid in state.first))state.first[qid]=ok;
  if(!ok){
   round.wrong=true;btn.classList.add('miss');btn.disabled=true;sfx('bad');
@@ -279,7 +277,7 @@ function complete(id){
 function resultScreen(id,title,msg,practice,fresh=false){
  const next=nextId();
  screen(id,`<div class="celebration"><div class="reward">${dragon()}${star}</div>
- <h3>${title}</h3><p>${msg}</p>${practice?'':earButton(!next?'all':'award'+id)}
+ <h3>${title}</h3><p>${msg}</p>
  ${practice?'':`<button class="gear-gift" data-act="closet">${icon('coat')} ${fresh?'Nhận được '+gearNames[id]:'Tủ đồ của Mây'} ${icon('next')}</button>`}
  <div class="stars-line" aria-label="${state.wins.length} trên 8 sao">${seq(8,i=>`<img src="assets/sao.svg" class="${state.wins.includes(i+1)?'earned':''}" alt="">`)}</div>
  <div class="reward-actions"><button class="secondary" data-act="home">${icon('map')} Bản đồ</button>
@@ -344,8 +342,7 @@ function book(index=0){
  chapter=index;
  const rate=state.ratings[index]||0;
 
- let entryId=0;
- const pages=books.map((bk,j)=>`<div class="chapter ${index===j?'selected':''}"><h3>${bk.title}</h3>${bk.items.map((entry,k)=>`<details ${k===0?'open':''}><summary>${entry.title}</summary><div class="read">${earButton('book'+entryId++,'Nghe bài')}<p>${entry.definition}</p><p class="example"><b>Ví dụ</b> · ${entry.example}</p>${entry.visual?`<div class="visual">${entry.visual}</div>`:''}
+ const pages=books.map((bk,j)=>`<div class="chapter ${index===j?'selected':''}"><h3>${bk.title}</h3>${bk.items.map((entry,k)=>`<details ${k===0?'open':''}><summary>${entry.title}</summary><div class="read"><p>${entry.definition}</p><p class="example"><b>Ví dụ</b> · ${entry.example}</p>${entry.visual?`<div class="visual">${entry.visual}</div>`:''}
  ${entry.blocks.length?`<div class="codebox">${entry.blocks.map(([type,indent,html])=>`<div style="--nest:${indent}" class="block ${type}">${html}</div>`).join('')}</div>`:''}</div></details>`).join('')}</div>`).join('');
  modal('Sổ tay công nghệ 113',`<div class="manual"><nav aria-label="Chọn chủ đề">${books.map((bk,j)=>`<button data-chapter="${j}" aria-pressed="${j===index}">${j+1}. ${names[j+1]}</button>`).join('')}</nav>
  <div class="manual-body">${pages}<div class="rate"><b>Em thấy chủ đề này thế nào?</b><div>${['Em hiểu rồi','Em muốn ôn','Mây giúp em'].map((txt,j)=>`<button data-rate="${j+1}" aria-pressed="${rate===j+1}">${txt}</button>`).join('')}</div></div>

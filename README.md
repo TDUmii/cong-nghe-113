@@ -5,7 +5,7 @@
 ## Em chơi thế nào?
 
 1. Bấm **Bắt đầu**. Cá voi con đang lạc mẹ. Em chạm vào dây đàn để giúp bạn ấy gọi mẹ nhé!
-2. Bấm **Nghe** để nghe lời chỉ dẫn. Bấm **Chỉ em** để bàn tay chỉ vào chỗ cần chạm.
+2. Bấm **Chỉ em** để bàn tay chỉ vào chỗ cần chạm.
 3. Em cứ thử. Nếu chưa đúng, Mây sẽ giúp em tìm cách sửa. Đọc xong thì bấm **Tiếp theo**.
 4. Khi Mây đố, em chọn một trong hai quả bóng. Chưa nhớ thì bấm **Mây gợi ý**. Ở đảo Tiếng đàn, em có thể gảy thử lại ngay dưới câu đố.
 5. Mỗi đảo tặng một ngôi sao và một món quà. Chạm vào Mây trên bản đồ để thử quà.
@@ -14,14 +14,14 @@
 
 Tám đảo lần lượt giúp học sinh khám phá tiếng đàn, công tắc và hộp nhớ, hàng và cột, máy đếm bước, thứ tự lệnh, AR, VR và lập trình mở cổng. Trẻ có thể chọn riêng một đảo. Trò chơi không yêu cầu đăng nhập, micro, camera hoặc kính VR.
 
-- Mở **Sổ tay** để đọc hoặc nghe 25 mục có ví dụ. Có thể tăng cỡ chữ, giảm chuyển động và tắt tiếng trò chơi. Nút **Nghe** vẫn dùng được khi tắt tiếng trò chơi.
+- Mở **Sổ tay** để xem 25 mục có ví dụ. Có thể tăng cỡ chữ, giảm chuyển động và tắt tiếng trò chơi.
 - Chọn ngôi sao trên bản đồ để xem tiến độ, ôn riêng câu cần nhớ hoặc luyện lại 20 câu. Lượt luyện giữ nguyên kết quả lần đầu.
 - Tiến độ chỉ lưu trên trình duyệt đang dùng. Không có bảng điểm gửi về máy giáo viên. Khi đổi học sinh trên cùng máy, vào **Cài đặt → Chơi từ đầu** và xác nhận.
 - Dùng phím 1 và 2 để chọn bóng, Enter để sang câu tiếp theo. Esc để đóng cửa sổ hoặc về bản đồ.
 
 ## Mã nguồn
 
-Trang tĩnh HTML, CSS và JavaScript. Mở tệp `index.html` cùng các thư mục đi kèm hoặc dùng máy chủ web tĩnh. Hình minh họa SVG, phông Baloo 2 và Nunito được lưu tại `assets`. Giấy phép phông chữ nằm trong cùng thư mục. Lời đọc tiếng Việt được tạo trước bằng giọng tổng hợp Microsoft An và lưu dưới dạng MP3 trong `voice`. Trang chỉ tải từng đoạn khi cần.
+Trang tĩnh HTML, CSS và JavaScript. Mở tệp `index.html` cùng các thư mục đi kèm hoặc dùng máy chủ web tĩnh. Hình minh họa SVG, phông Baloo 2 và Nunito được lưu tại `assets`. Giấy phép phông chữ nằm trong cùng thư mục.
 
 ## Vào thẳng một đảo
 
