@@ -53,13 +53,13 @@ const speechKit=(()=>{
    marker.classList.toggle('upside',y>innerHeight-56);
    fly=requestAnimationFrame(locate);
  }
- function point(){
+ function point(manual=true){
    hide();
    hint?.();
    const x=resolveTarget();
    if(!x||x.disabled||!x.getClientRects().length)return;
    const r=x.getBoundingClientRect();
-   if(r.bottom>innerHeight-55||r.top<24)x.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
+   if(manual&&(r.bottom>innerHeight-55||r.top<24))x.scrollIntoView({behavior:'instant',block:'center',inline:'nearest'});
    pointTo=x;x.classList.add('kid-ring');marker.hidden=false;locate();
  }
  function guide(id,selector,assist=null,auto=false){
@@ -72,7 +72,7 @@ const speechKit=(()=>{
    }
    const btn=document.querySelector('#play [data-point]');
    if(btn)btn.disabled=!selector;
-   if(auto&&selector)requestAnimationFrame(()=>{if(readKey===id&&target===selector&&!document.querySelector('dialog[open]'))point()});
+   if(auto&&selector)requestAnimationFrame(()=>{if(readKey===id&&target===selector&&!document.querySelector('dialog[open]'))point(false)});
  }
  function end(){
    hide();hush();readKey='';target=null;hint=null;
