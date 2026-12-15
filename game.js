@@ -5,6 +5,8 @@ const names=['','Âm thanh','Logic','Robot & LED','micro:bit','Sáng tạo','Să
 const missions=['','Gọi cá voi','Đánh thức 4 máy','Thắp sáng trái tim','Đua bước chân','Sân khấu Gấu Đỏ','Biệt đội bắt ma','Chào bạn ở sở thú','Mở cổng cho Rồng Mây'];
 const fromTo=[[],[0,1,2,3],[4,5,6,7,8],[9,10,11],[12,13,14],[15],[16,17],[18,19],[]];
 const symbols={
+ coat:'<path d="M7 3Q12 9 17 3l6 4-3 5-3-2v11H7V10l-3 2-3-5Z" fill="#69dca9"/>',
+ lock:'<rect x="5" y="10" width="14" height="12" rx="3" fill="#ffd16f"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
  book:'<path d="M12 7C8 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-6-1-10 2Z" fill="#ffdb68"/><path d="M12 7v13M6 9l2 .7M6 13l2 .7m10-4.7-2 .7m2 3.3-2 .7"/>',
  sound:'<path d="M3 9h4l6-5v16l-6-5H3Z" fill="#4fd8f6"/><path d="M16.5 8.5q3 3.5 0 7M19.5 5q6 7 0 14"/>',
  mute:'<path d="M3 9h4l6-5v16l-6-5H3Z" fill="#a7ccdf"/><path d="m17 9 5 6m0-6-5 6"/>',
@@ -20,9 +22,11 @@ const symbols={
 };
 const icon=key=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[key]}</svg>`;
 const star='<img src="assets/sao.svg" alt="">';
-const dragon='<img src="assets/rong.svg" alt="Rồng Mây">';
+const gearNames=['Mây nguyên bản','Tai nghe sóng nhạc','Kính lập trình','Nơ kẹo hồng','Băng đô tốc độ','Mũ họa sĩ','Mũ thám tử','Vòng hoa rừng','Vương miện sao'];
+const heroPath=(id=state.gear)=>id?'assets/rong-'+id+'.svg':'assets/rong.svg';
+const dragon=()=>`<img src="${heroPath()}" alt="Rồng Mây">`;
 const arrow='<svg class="target" viewBox="0 0 54 39" aria-hidden="true"><path d="M4 9Q3 1 10 3L27 8L44 3Q52 1 50 9L32 33Q27 40 22 33Z" fill="#ffb218" stroke="#854028" stroke-width="3.5"/><path d="M8 7L27 12L46 7L30 25Q27 29 24 25Z" fill="#ffeb53"/><path d="M12 8L27 13L41 9" fill="none" stroke="#fffcc3" stroke-linecap="round" stroke-width="3"/></svg>';
-const newState=()=>({wins:[],lab:[],solved:[],first:{},ratings:{},stage:1,active:1,sound:true,music:false,large:false,calm:matchMedia('(prefers-reduced-motion: reduce)').matches});
+const newState=()=>({wins:[],gear:0,lab:[],solved:[],first:{},ratings:{},stage:1,active:1,sound:true,music:false,large:false,calm:matchMedia('(prefers-reduced-motion: reduce)').matches});
 const key='daorong-113:v1';
 let state=newState(),durable=true,activeLab=0,cleanup=null,round=null,noticeTimeout,audio=null,musicTimer=null,playGeneration=0,mapScroll=0;
 try{
@@ -122,7 +126,7 @@ function paintMap(){
   return `<button data-isle="${i}" class="isle ${done?'won':i===next?'next':''}" aria-label="Đảo ${i}, ${names[i]}${done?', đã nhận sao':''}"><img class="isle-art" src="assets/dao-${i}.svg" alt="">${i===next?arrow:''}<span class="sign"><b>${done?star:i}</b>${names[i]}</span></button>`
  });
  const resume=state.lab.length||state.wins.length||state.active!==1||state.stage>1;
- $('#guide').innerHTML=`<img class="guide-rong" src="assets/rong.svg" alt="Rồng Mây"><div class="speech"><div><strong>${next?(resume?'Bay tiếp cùng Mây!':'Chào bạn, mình là Mây!'):'Đủ 8 sao rồi!'}</strong>${next?(resume?`Đảo ${next} · ${names[next]}`:'Cùng mình tìm 8 ngôi sao nhé!'):'Xem lại hành trình nào.'}</div><button class="primary" data-act="begin">${next?(resume?'Chơi tiếp':'Bắt đầu'):'Thành tích'} ${icon(next?'play':'next')}</button></div>`;
+ $('#guide').innerHTML=`<button class="guide-rong" data-act="closet" aria-label="Tủ đồ của Mây" title="Tủ đồ của Mây">${dragon()}<span>${icon('coat')}</span></button><div class="speech"><div><strong>${next?(resume?'Bay tiếp cùng Mây!':'Chào bạn, mình là Mây!'):'Đủ 8 sao rồi!'}</strong>${next?(resume?`Đảo ${next} · ${names[next]}`:'Cùng mình tìm 8 ngôi sao nhé!'):'Xem lại hành trình nào.'}</div><button class="primary" data-act="begin">${next?(resume?'Chơi tiếp':'Bắt đầu'):'Thành tích'} ${icon(next?'play':'next')}</button></div>`;
  place();
 }
 function stopGame(){
@@ -140,7 +144,7 @@ function openGame(id,replay=false){
  if(!state.wins.includes(id))state.active=id;save();
  screen(id,`<div class="game-body" id="lab"></div>`,'lab-screen');
  cleanup=window.labs[id]($('#lab'),{
-  sfx,tone,burst,startStage:replay||state.wins.includes(8)?1:state.stage,
+  sfx,tone,burst,hero:heroPath(),startStage:replay||state.wins.includes(8)?1:state.stage,
   stage:n=>{if(ticket===playGeneration){state.stage=n;save()}},
   win:()=>{
    if(ticket!==playGeneration)return;
@@ -200,7 +204,7 @@ function ask(){
   <div class="flight"><div class="flight-meter"><span>${pos+1} / ${full.length}</span><div>${progress}</div></div>
   <h3>${q[0]}</h3><div class="choices">
   ${q[1].map((txt,i)=>`<button data-answer="${i}" class="choice"><span class="float-wrap">${balloon(i)}<span class="answer"><i>${i+1}</i>${txt}</span></span></button>`).join('')}
-  <img class="flyer" src="assets/rong.svg" alt="">
+  <img class="flyer" src="${heroPath()}" alt="">
   </div></div>
   <div class="verdict" role="status"><p>Chạm vào khinh khí cầu mang câu trả lời của em.</p></div>
  </div>`,'quiz-screen',practice?'Bay thử cùng Mây':'Bay qua mây');
@@ -237,19 +241,20 @@ function quizNext(){
  complete(round.id);
 }
 function complete(id){
- stopGame();add(state.wins,id);
+ stopGame();const fresh=!state.wins.includes(id);add(state.wins,id);if(fresh)state.gear=id;
  state.active=missions.findIndex((x,i)=>i>0&&!state.wins.includes(i));
  if(state.active<1)state.active=1;
  if(id===8)state.stage=1;
  save();
  const all=state.wins.length===8;
  const learnt=['','Rung nhanh hơn tạo âm cao hơn. Rung mạnh hơn thường tạo âm to hơn.','Khi cả 4 máy cùng bật, phép VÀ mới cho kết quả Đúng.','Em đã thắp đèn bằng tọa độ trên bảng 8 × 8.','Cảm biến phát hiện chuyển động. Biến bước chân ghi lại từng bước.','Các lệnh chạy theo thứ tự nên Gấu Đỏ đã chào đúng lúc.','Trong trò chơi, mỗi lần chạm ma, điểm tăng ngẫu nhiên từ 1 đến 3.','Sự kiện nhấp chuột đã giúp từng con vật cất lời chào.','Nhờ biến, điều kiện và vòng lặp, em đã mở cổng đưa Mây về nhà!'];
- resultScreen(id,all?'Nhà thám hiểm Đảo Rồng':id===8?'Cổng sao đã mở!':`Đảo ${id} tỏa sáng!`,all?'Em đã thu đủ 8 ngôi sao và mở cổng cho Mây về nhà!':learnt[id],false);
+ resultScreen(id,all?'Nhà thám hiểm Đảo Rồng':id===8?'Cổng sao đã mở!':`Đảo ${id} tỏa sáng!`,all?'Em đã thu đủ 8 ngôi sao và mở cổng cho Mây về nhà!':learnt[id],false,fresh);
 }
-function resultScreen(id,title,msg,practice){
+function resultScreen(id,title,msg,practice,fresh=false){
  const next=nextId();
- screen(id,`<div class="celebration"><div class="reward">${dragon}${star}</div>
+ screen(id,`<div class="celebration"><div class="reward">${dragon()}${star}</div>
  <h3>${title}</h3><p>${msg}</p>
+ ${practice?'':`<button class="gear-gift" data-act="closet">${icon('coat')} ${fresh?'Nhận được '+gearNames[id]:'Tủ đồ của Mây'} ${icon('next')}</button>`}
  <div class="stars-line" aria-label="${state.wins.length} trên 8 sao">${seq(8,i=>`<img src="assets/sao.svg" class="${state.wins.includes(i+1)?'earned':''}" alt="">`)}</div>
  <div class="reward-actions"><button class="secondary" data-act="home">${icon('map')} Bản đồ</button>
  <button class="primary" data-act="${practice||!next?'stats':'begin'}">${practice||!next?'Thành tích':`Đảo ${next} · ${names[next]}`} ${icon('next')}</button></div>
@@ -262,6 +267,22 @@ function modal(title,html,kind=''){
  if(!panel.open)panel.showModal();
  panel.scrollTop=0;
 }
+function closet(){
+ modal('Tủ đồ của Mây',`<p class="note">Mỗi ngôi sao tặng Mây một món đồ. Chạm vào món đã mở để đổi ngay nhé!</p><div class="looks">${gearNames.map((label,i)=>{
+  const open=i===0||state.wins.includes(i);
+  return `<button data-look="${i}" aria-pressed="${state.gear===i}" ${open?'':'disabled'}><img src="${heroPath(i)}" alt=""><b>${label}</b><small>${open?(i===state.gear?'Đang dùng':'Chọn'):(icon('lock')+' Đảo '+i)}</small></button>`;
+ }).join('')}</div>`,'closet');
+}
+function dress(id){
+ if(id!==0&&!state.wins.includes(id))return;
+ state.gear=id;save();panel.close();sfx('good');paintMap();
+ const img=$('.reward img:first-child');
+ if(img){
+  img.src=heroPath();
+  const gift=$('.gear-gift');if(gift)gift.innerHTML=icon('coat')+' Tủ đồ của Mây '+icon('next');
+ }
+ burst(map.hidden?img:$('.guide-rong'));
+}
 function settings(confirm=false){
  if(confirm){
   modal('Chơi từ đầu?',`<p>Tiến độ, số sao và phần tự đánh giá trên trình duyệt này sẽ được xóa. Các tùy chọn âm thanh và hiển thị vẫn giữ nguyên.</p><div class="reward-actions"><button class="secondary" data-act="prefs">Giữ lại</button><button class="primary" data-act="reset">Chơi từ đầu</button></div>`);
@@ -270,7 +291,7 @@ function settings(confirm=false){
  const opts=[['sound','Âm thanh'],['music','Nhạc nền'],['calm','Giảm chuyển động'],['large','Chữ lớn trong Sổ tay']];
  modal('Cài đặt',`<div class="setting-list">${opts.map(([act,title])=>`<button class="setting" data-setting="${act}" role="switch" aria-checked="${state[act]}"><span>${title}</span><span class="toggle"></span></button>`).join('')}</div>
  <p class="note">${durable?'Tiến độ lưu riêng trên trình duyệt này. Nếu dùng chung máy, em có thể bắt đầu lượt mới.':'Trình duyệt này chỉ giữ tiến độ cho đến khi đóng trang.'}</p>
- <button class="secondary" data-act="reset-confirm">${icon('replay')} Chơi từ đầu</button>`,'prefs');
+ <div class="review-actions"><button class="primary" data-act="qr">Mã QR lớp học</button><button class="secondary" data-act="reset-confirm">${icon('replay')} Chơi từ đầu</button></div>`,'prefs');
 }
 function changeSound(){
  $$('[data-act="sound"]').forEach(b=>{
@@ -286,7 +307,7 @@ function stats(){
  const score=Object.values(state.first).filter(Boolean).length;
  const answered=Object.keys(state.first).length;
  const repeat=missed();
- modal('Hành trình của em',`<div class="tally"><div>${star}<b>${state.wins.length} / 8</b>Đảo tỏa sáng</div><div><b>${state.solved.length} / 20</b>Bóng đã chinh phục</div></div>
+ modal('Hành trình của em',`<div class="tally"><div>${star}<b>${state.wins.length} / 8</b>Đảo tỏa sáng</div><div><b>${state.solved.length} / 20</b>Câu đã vượt qua</div></div>
  <p class="note">${answered?`Em đã chọn đúng ngay lần đầu ${score}/${answered} câu đã chơi.`:'Chọn một đảo, chơi thử thách và đưa Mây bay qua các khinh khí cầu để nhận sao.'}</p>
  <div class="stamp-list">${seq(8,i=>`<button data-isle="${i+1}"><img src="assets/dao-${i+1}.svg" alt=""><span>${i+1}. ${names[i+1]}</span>${state.wins.includes(i+1)?star:icon('next')}</button>`)}</div>
  <div class="review-actions">${repeat.length?`<button class="primary" data-act="missed">Ôn ${repeat.length} câu cần nhớ</button>`:''}<button class="secondary" data-act="practice">Luyện đủ 20 câu</button></div>
@@ -296,7 +317,7 @@ let chapter=0;
 function book(index=0){
  chapter=index;
  const rate=state.ratings[index]||0;
- const b=books[index];
+
  const pages=books.map((bk,j)=>`<div class="chapter ${index===j?'selected':''}"><h3>${bk.title}</h3>${bk.items.map((entry,k)=>`<details ${k===0?'open':''}><summary>${entry.title}</summary><div class="read"><p>${entry.definition}</p><p class="example"><b>Ví dụ</b> · ${entry.example}</p>${entry.visual?`<div class="visual">${entry.visual}</div>`:''}
  ${entry.blocks.length?`<div class="codebox">${entry.blocks.map(([type,indent,html])=>`<div style="--nest:${indent}" class="block ${type}">${html}</div>`).join('')}</div>`:''}</div></details>`).join('')}</div>`).join('');
  modal('Sổ tay công nghệ 113',`<div class="manual"><nav aria-label="Chọn chủ đề">${books.map((bk,j)=>`<button data-chapter="${j}" aria-pressed="${j===index}">${j+1}. ${names[j+1]}</button>`).join('')}</nav>
@@ -313,9 +334,10 @@ function reset(){
 document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.look!=null){dress(+d.look);return}
  if(d.isle){sfx('tap');openGame(+d.isle);return}
  if(d.answer!=null){answer(+d.answer,b);return}
- if(d.chapter!=null){book(+d.chapter);return}
+ if(d.chapter!=null){book(+d.chapter);panel.querySelector('.panel-scroll').scrollTop=0;return}
  if(d.rate){state.ratings[chapter]=+d.rate;save();$$('[data-rate]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b));sfx('good');return}
  if(d.setting){
   state[d.setting]=!state[d.setting];
@@ -330,9 +352,11 @@ document.addEventListener('click',event=>{
   case 'begin':nextId()?openGame(nextId()):stats();break;
   case 'home':home();break;
   case 'stats':stats();break;
-  case 'book':book(Math.max(0,Math.min(6,activeLab-1)));break;
+  case 'closet':closet();break;
+  case 'book':book(activeLab===8?1:Math.max(0,Math.min(6,activeLab-1)));break;
   case 'sound':state.sound=!state.sound;if(!state.sound)state.music=false;changeSound();break;
   case 'prefs':settings();break;
+  case 'qr':modal('Quét mã để chơi!', '<div class="class-qr"><img src="assets/qr.svg" alt="Mã QR mở Đảo Rồng"><p>https://tdumii.github.io/cong-nghe-113/</p><button class="secondary" data-act="prefs">Quay lại</button></div>');break;
   case 'close':panel.close();break;
   case 'reset-confirm':settings(true);break;
   case 'reset':reset();break;

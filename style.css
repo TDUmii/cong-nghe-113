@@ -35,7 +35,7 @@ button:is(.primary,.secondary,.tool,.sky-btn):not(:disabled):active{translate:0 
 .sea-glitter i{position:absolute;background:white;width:12px;aspect-ratio:1;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle 3.2s ease-in-out infinite}
 @keyframes twinkle{0%,33%,100%{opacity:0;scale:.25}63%{opacity:.95;scale:1.16}}
 .logo{font-family:var(--head);display:flex;flex-direction:column;align-items:center;width:max-content;position:absolute;top:clamp(18px,3.6cqh,46px);left:3.05%;rotate:-4deg;font-size:clamp(50px,min(5.2cqw,9.2cqh),106px);line-height:1;pointer-events:none;z-index:2}
-.logo-word{display:block;white-space:nowrap;letter-spacing:-.035em;filter:drop-shadow(0 .06em 0 #154160) drop-shadow(0 .05em 0 #15436044)}
+.logo-word{display:block;white-space:nowrap;letter-spacing:-.035em;filter:drop-shadow(0 .06em 0 #154160)}
 .logo-word i,.logo-word b{font-style:normal;font-weight:800;color:white;-webkit-text-stroke:.116em #163f62;paint-order:stroke fill;text-shadow:0 .047em #a8e4f0}
 .logo-word b{color:#ffe66b;text-shadow:0 .05em #ff9e23}
 .ribbon{font-family:var(--font);position:relative;margin-top:-.1em;font-size:.238em;line-height:1.52;letter-spacing:.115em;text-transform:uppercase;background:#ef5053;border:.15em solid var(--navy);padding:.04em 1.1em .02em;color:#fffefa;border-radius:.45em;box-shadow:inset 0 .12em #ff9591,0 .15em var(--navy);font-weight:1000;text-shadow:0 .08em #913438}
@@ -116,7 +116,7 @@ button:is(.primary,.secondary,.tool,.sky-btn):not(:disabled):active{translate:0 
 #notice{position:fixed;left:50%;translate:-50% 16px;bottom:18px;pointer-events:none;border-radius:22px;opacity:0;padding:10px 18px;background:#14385d;color:white;transition:opacity .2s,translate .2s;z-index:11}
 #notice.open{opacity:1;translate:-50% 0}
 /* Balloon ride */
-.flight{overflow:hidden;position:relative;border:3px solid #1c5b7c;border-radius:23px;text-align:center;padding:21px 20px 27px;background:url(assets/troi.svg) 50% bottom/150% 59% no-repeat,linear-gradient(#baeffd,#56cafc 55%)}
+.flight{overflow:hidden;position:relative;border:3px solid #1c5b7c;border-radius:23px;text-align:center;padding:21px 20px 27px;background:url(assets/troi.svg) 50% bottom/150% 59% no-repeat,linear-gradient(#adebff,#43bffa 41%)}
 .flight-meter{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:1000}
 .flight-meter div{display:flex;gap:5px}.flight-meter i{width:11px;height:11px;background:#5dacce;border-radius:50%;border:1.5px solid #3986af}.flight-meter i.collected{background:#fff3a3;border-color:#ab691c}.flight-meter i.now{background:#ffcc30;border:2px solid #955114}
 .flight h3{font-size:clamp(23px,2.13vw,34px);max-width:780px;margin:12px auto 15px;line-height:1.18}
@@ -132,14 +132,14 @@ button:is(.primary,.secondary,.tool,.sky-btn):not(:disabled):active{translate:0 
 .choice:active .float-wrap{scale:.97}.choice.hit .answer{background:#d2ffa0;border-color:#1d764c;box-shadow:0 5px #196746,inset 0 -4px #ace071}.choice.hit .float-wrap{animation:none;translate:0 -5px}
 .choice.miss .float-wrap{filter:saturate(.45);opacity:.73;animation:wobble .38s ease-out}
 @keyframes wobble{30%{translate:-7px 0}70%{translate:7px 0}}
-.flyer{position:absolute;left:50%;translate:-50% 0;top:34%;width:17%;pointer-events:none;transition:left .58s cubic-bezier(.2,.85,.25,1),top .42s,scale .35s;animation:float 3s ease-in-out infinite;z-index:1}
+.flyer{position:absolute;left:50%;translate:-50% 0;top:26%;width:17%;pointer-events:none;transition:left .58s cubic-bezier(.2,.85,.25,1),top .42s,scale .35s;animation:float 3s ease-in-out infinite;z-index:1}
 .flyer.go-left{left:37%;top:17%;scale:-.9 .9}.flyer.go-right{left:63%;top:17%;scale:.9}
 .verdict{margin:19px 0 0;min-height:63px;display:flex;align-items:center;gap:15px;justify-content:center;font-size:clamp(16px,1.3vw,20px);font-weight:800;line-height:1.42}
 .verdict.hint,.verdict.success{padding:12px 15px;border-radius:17px;background:#e4f8dc;color:#185944}.verdict.hint{background:#fff1d2;color:#844512}
 .verdict b{font-weight:1000}.verdict button{flex:none;margin-left:auto}
 /* Stars and book */
 .result-screen .play-inner{max-width:680px}.result-screen .board{background:radial-gradient(ellipse at 50% 27%,#fff8bd,transparent 51%),#fffef7}.result-screen .game-head{display:none}
-.celebration{text-align:center;padding:24px 0 0}.reward{width:205px;margin:auto;position:relative;animation:float 2.9s ease-in-out infinite}.reward img:first-child{width:100%}.reward img+img{position:absolute;right:-5%;top:6%;width:34%;rotate:10deg}
+.celebration{text-align:center;padding:24px 0 0}.reward{width:min(186px,23vh);margin:auto;position:relative;animation:float 2.9s ease-in-out infinite}.reward img:first-child{width:100%}.reward img+img{position:absolute;right:-9%;top:8%;width:31%;rotate:10deg}
 .celebration h3{font-size:clamp(30px,3vw,43px);margin:8px 0}
 .celebration p{font-size:18px;max-width:530px;margin:auto;text-wrap:balance;line-height:1.46}
 .stars-line{display:flex;justify-content:center;gap:5px;margin:19px 0 22px}.stars-line img{width:min(40px,10%);opacity:.32;filter:grayscale(1)}.stars-line .earned{filter:none;opacity:1}
@@ -228,7 +228,29 @@ html:has(dialog[open]){overflow:hidden}
  html body dialog.book[open],dialog.book .panel-scroll,.manual,.manual-body{position:static;display:block;overflow:visible;width:100%;margin:0;height:auto;max-width:none;max-height:none;box-shadow:none;border:0;padding:0;color:#142e47}
  dialog::backdrop{background:none;backdrop-filter:none}
  .chapter:not(.selected),.chapter{display:block}.chapter h3{margin-top:19px;break-after:avoid}.manual details{break-inside:avoid}
- .manual .visual svg{height:auto;max-height:110px}.manual-body,.manual .read p{font-size:11pt}
+ .manual .visual svg{height:auto;max-height:110px}.manual-body,.manual .read p,.large .manual-body,.large .book .manual-body p{font-size:11pt}.read{padding:8px 12px}.manual summary{padding:6px 12px}.manual details{margin:7px 0}.manual .visual{padding:5px}.read p{margin-bottom:5px}.manual .visual .emoji{font-size:14pt}.manual .block{padding:4px 10px}.manual .codebox{margin-top:7px}
  .block{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
+
+/* Rồng Mây collects an accessory on each island. */
+.guide-rong{pointer-events:auto;padding:0;border:0;background:transparent;display:block;flex:none;position:relative;border-radius:50%;line-height:0;animation:none}
+.guide-rong img{width:100%;animation:float 3.4s ease-in-out infinite;transition:scale .2s}
+.guide-rong span{position:absolute;left:4%;bottom:1%;width:clamp(29px,3.1vw,52px);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;border:2px solid #16426c;box-shadow:0 3px #154561,inset 0 -3px #c0eaf3;background:linear-gradient(white,#edfaff)}
+.guide-rong span svg{width:63%;height:63%}.guide-rong:hover img{scale:1.04}
+.gear-gift{background:#e2f8ee;border:2px solid #8cd9bc;color:#156151;border-radius:22px;padding:7px 14px;display:inline-flex;align-items:center;gap:7px;margin:13px auto 0;line-height:1.18;font-size:16px}
+.gear-gift:hover{background:#b7f1d6}
+.closet{width:min(580px,92vw)}.closet .note{margin:0 0 15px;text-align:center}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.looks button{background:#ecf9fe;border:2px solid #c0dfec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:19px;font-size:15px;line-height:1.14;padding:7px 3px;transition:background .15s}
+.looks button:not(:disabled):hover,.looks button[aria-pressed=true]{border-color:#df871c;background:#fff3b8}
+.looks img{display:block;width:min(90%,12vh,115px)}
+.looks button:disabled{background:#f2f4f6;color:#465e73;border-color:#dce5ea}
+.looks button:disabled img{opacity:.63;filter:grayscale(.51)}
+.looks b{font-weight:950;text-wrap:balance}.looks small{font-size:.85em;font-weight:900;color:#17694c;display:inline-flex;gap:3px;align-items:center}.looks button:disabled small{color:#38536a}
+@media(max-width:520px){.looks{gap:6px}.looks button{font-size:13px;border-radius:12px}.looks b{min-height:2.24em;display:grid;place-items:center}.gear-gift{font-size:14px}.celebration .stars-line{margin:12px auto 15px}}
+@media(min-aspect-ratio:1.01/1) and (min-width:741px){.isle:nth-child(8) .target{top:-10%;width:15%}}
+@media(max-aspect-ratio:1/1),(max-width:740px){.isle:nth-child(8) .target{top:17%;left:4%;rotate:-36deg}.isle:nth-child(5) .target{top:0;left:14%}.isle:nth-child(4) .target,.isle:nth-child(7) .target{top:0;left:4%}}
+
+
+.class-qr{text-align:center}.class-qr img{width:min(100%,53svh);aspect-ratio:1;border:2px solid #b8d7e3;border-radius:19px}.class-qr p{margin:10px auto 16px;overflow-wrap:anywhere;font-weight:950}

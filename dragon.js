@@ -85,7 +85,7 @@
       <use href="#dr-lamp" x="28" y="-5"/><use href="#dr-lamp" x="59" y="-16"/><use href="#dr-lamp" x="961" y="-12"/><use href="#dr-lamp" x="989" y="3"/>
     </svg>`;
   }
-  function scene() {
+  function scene(api) {
     return `<div class="dr-world">
       ${landscape()}
       <div class="dr-score">${icon('crystal')} <span>Điểm</span><strong>0 / 3</strong><i></i><i></i><i></i></div>
@@ -95,7 +95,7 @@
         </div><i></i>
       </div>
       ${[1, 2, 3, 4].map((n, i) => `<div class="dr-terminal" role="img" style="left:${21 + i * 17}%"><div class="dr-monitor"><div class="dr-face"><b></b><i></i></div></div><div class="dr-base"></div><div class="dr-terminal-tag">${n} <span></span></div></div>`).join('')}
-      <div class="dr-hero"><img src="assets/rong.svg" alt="Rồng con" draggable="false"></div>
+      <div class="dr-hero"><img src="${api.hero}" alt="Rồng con" draggable="false"></div>
     </div>`;
   }
 
@@ -135,7 +135,7 @@
       order = [];
       root.innerHTML = `<div class="dr-game">
         <div class="dr-objective"><div><b>Chặng ${chapter + 1}/3</b> ${current.title}</div><p>${current.task}</p></div>
-        ${scene()}
+        ${scene(api)}
         <div class="dr-line" role="status" aria-live="polite"></div>
         <div class="dr-console">
           <div class="dr-bank"><div class="dr-caption">${icon('var')}Kho lệnh</div><div class="dr-pieces"></div></div>

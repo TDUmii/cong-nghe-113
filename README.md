@@ -4,11 +4,14 @@
 
 Cùng Rồng Mây khám phá tám hòn đảo. Trò chơi dùng tiếng Việt, chạy trực tiếp trong trình duyệt trên máy tính, máy tính bảng và điện thoại. Không cần đăng nhập, camera, micro hay kính VR.
 
+[Mã QR để chiếu trên lớp](./qr.png) · [Bản in A4](./qr.pdf)
+
 ## Cách chơi
 
 - Bấm **Bắt đầu** hoặc chọn bất kỳ hòn đảo nào trên bản đồ.
 - Vượt qua thử thách trên đảo. Chọn khinh khí cầu đúng để đưa Mây đi tiếp. Em có thể thử lại và đọc lời giải thích.
 - Ở Cổng Rồng, chạm từng khối hoặc kéo thả để xếp lệnh. Chạy thử và quan sát bốn máy tính.
+- Mỗi đảo tặng một phụ kiện. Chạm Rồng Mây trên bản đồ để mở Tủ đồ và chọn cách ăn mặc.
 - Bấm ngôi sao trên bản đồ để xem kết quả, ôn riêng câu cần nhớ hoặc luyện lại đủ 20 câu. Mở **Sổ tay** để xem kiến thức, ví dụ và khối lệnh minh họa.
 
 ## Dùng trong lớp

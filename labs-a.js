@@ -80,7 +80,7 @@
       if(locked) return;
       if(!goals[round].every((v,i)=>v===read()[i])) {
         api.sfx('bad'); redraw();
-        $('.la-foot span').animate?.([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240});
+        if(!document.documentElement.classList.contains('calm')) $('.la-foot span').animate?.([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240});
         return;
       }
       locked = true;
@@ -308,7 +308,7 @@
       const onBeat = rhythm && Math.abs(((performance.now()-start+period/2)%period)-period/2)<165;
       if(onBeat) {bonus++; api.burst($('.la-runner'));}
       api.tone([294,330,370,392,440,494,554,587][steps-1],0.2,0.35);
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if(!document.documentElement.classList.contains('calm') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         $('.la-device').animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:240});
         $('.la-runner').animate([{bottom:'15%'},{bottom:'29%'},{bottom:'15%'}],{duration:295});
       }
