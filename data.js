@@ -1,44 +1,44 @@
 const books = [
  {
-  "title": "Âm thanh và ghi âm",
+  "title": "Tiếng đàn và ghi âm",
   "items": [
    {
-    "title": "Âm thanh",
-    "definition": "Âm thanh được tạo ra khi một vật rung. Sự rung truyền qua không khí, nước hoặc vật rắn đến tai em.",
-    "example": "Gảy dây đàn, dây rung và em nghe tiếng đàn.",
+    "title": "Vì sao có tiếng?",
+    "definition": "Khi một vật rung, nó tạo ra âm thanh. Âm thanh truyền đến tai nên em nghe được.",
+    "example": "Em gảy đàn. Dây rung và phát ra tiếng. Chặn dây lại, tiếng đàn tắt.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🎸 → 〰️ → 👂</div>"
    },
    {
-    "title": "Tần số và độ lớn",
-    "definition": "Tần số cho biết vật rung nhanh hay chậm. Rung nhanh tạo tiếng cao, rung chậm tạo tiếng trầm. Biên độ rung lớn thường tạo tiếng to hơn.",
-    "example": "Tiếng chim hót cao hơn tiếng trống. Gõ trống mạnh thường nghe to hơn gõ nhẹ.",
+    "title": "Tiếng cao và tiếng to",
+    "definition": "Dây rung nhanh thì tiếng cao. Dây rung chậm thì tiếng trầm. Số lần rung trong một giây gọi là tần số.",
+    "example": "Gảy mạnh làm dây bật ra xa hơn. Biên độ rung lớn hơn, tiếng đàn thường to hơn. Nốt đàn vẫn như cũ.",
     "blocks": [],
     "visual": "<svg style=\"max-width:440px\" viewbox=\"0 0 320 140\" width=\"100%\"><text x=\"5\" y=\"15\">Tiếng trầm</text><path d=\"M5 40 Q40 5 75 40 T145 40 T215 40 T285 40\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\"></path><text x=\"5\" y=\"80\">Tiếng cao</text><path d=\"M5 110 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0 q10 -25 20 0 q10 25 20 0\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3\"></path></svg>"
    },
    {
-    "title": "Siêu âm và hạ âm",
-    "definition": "Siêu âm có tần số cao hơn tai người nghe được. Hạ âm có tần số thấp hơn tai người nghe được.",
-    "example": "Dơi dùng siêu âm để tìm đường. Voi có thể dùng hạ âm để liên lạc.",
+    "title": "Tiếng nào tai mình không nghe được?",
+    "definition": "Có âm quá cao, gọi là siêu âm. Có âm quá trầm, gọi là hạ âm. Tai người không nghe được hai loại âm này.",
+    "example": "Dơi dùng siêu âm để tìm đường. Voi có thể gọi nhau bằng hạ âm.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🦇 ↔ 👂 ↔ 🐘</div>"
    },
    {
-    "title": "Ghi âm",
-    "definition": "Ghi âm là lưu lại âm thanh để nghe sau. Ghi âm tương tự lưu âm thanh bằng dấu vết vật lý; ghi âm kỹ thuật số lưu bằng dữ liệu số.",
-    "example": "Đĩa nhạc có rãnh; điện thoại lưu lời em nói thành tệp âm thanh.",
+    "title": "Ghi âm để nghe lại",
+    "definition": "Ghi âm là giữ lại âm thanh để nghe sau. Máy tính lưu tiếng nói bằng các số 0 và 1.",
+    "example": "Đĩa CD lưu âm thanh bằng số. Đĩa than có rãnh nhỏ chạy vòng quanh.",
     "blocks": [],
     "visual": "<div class=\"emoji\">💿 → 🎵　🎙️ → 📱</div>"
    }
   ]
  },
  {
-  "title": "Biến logic và điều kiện",
+  "title": "Hộp nhớ và công tắc",
   "items": [
    {
-    "title": "Biến",
-    "definition": "Biến là một chiếc hộp có tên để lưu thông tin. Thông tin trong hộp có thể thay đổi.",
-    "example": "Hộp điểm ban đầu có số 0. Khi được thêm một điểm, hộp có số 1.",
+    "title": "Biến là gì?",
+    "definition": "Hãy tưởng tượng một hộp nhỏ có tên là Điểm. Máy dùng hộp ấy để nhớ số điểm của em. Hộp ấy gọi là biến.",
+    "example": "Hộp đang có số 2. Em thêm 1 điểm. Hộp đổi thành số 3.",
     "blocks": [
      [
       "ev",
@@ -59,9 +59,9 @@ const books = [
     "visual": "<div class=\"emoji\">📦 Điểm: 0 → 📦 Điểm: 1</div>"
    },
    {
-    "title": "Biến logic",
-    "definition": "Biến logic là biến chỉ có hai giá trị: Đúng hoặc Sai.",
-    "example": "Biến Máy đang bật: máy tắt là Sai, máy bật là Đúng. Sai ở đây không có nghĩa là em làm sai.",
+    "title": "Bật hay tắt?",
+    "definition": "Máy có thể nhớ câu trả lời Đúng hoặc Sai. Hộp chỉ nhớ một trong hai câu trả lời này gọi là biến logic.",
+    "example": "Máy đang bật à? Nếu máy tắt, câu trả lời là Sai. Em không làm gì sai cả!",
     "blocks": [
      [
       "ev",
@@ -87,9 +87,9 @@ const books = [
     "visual": "<div class=\"pair\"><div class=\"state off\"><svg viewbox=\"0 0 120 85\" width=\"120\"><rect fill=\"#64748b\" height=\"60\" rx=\"6\" width=\"100\" x=\"10\" y=\"5\"></rect><rect fill=\"#1e293b\" height=\"48\" rx=\"3\" width=\"88\" x=\"16\" y=\"11\"></rect><path d=\"M60 65 V77 M40 78 H80\" stroke=\"#64748b\" stroke-width=\"6\"></path><text fill=\"white\" font-size=\"24\" text-anchor=\"middle\" x=\"60\" y=\"43\">○</text></svg><b>Máy tắt</b><br/>Máy đang bật = SAI</div><div class=\"state on\"><svg viewbox=\"0 0 120 85\" width=\"120\"><rect fill=\"#64748b\" height=\"60\" rx=\"6\" width=\"100\" x=\"10\" y=\"5\"></rect><rect fill=\"#16a34a\" height=\"48\" rx=\"3\" width=\"88\" x=\"16\" y=\"11\"></rect><path d=\"M60 65 V77 M40 78 H80\" stroke=\"#64748b\" stroke-width=\"6\"></path><text fill=\"white\" font-size=\"24\" text-anchor=\"middle\" x=\"60\" y=\"43\">✓</text></svg><b>Máy bật</b><br/>Máy đang bật = ĐÚNG</div></div>"
    },
    {
-    "title": "Nếu thì / Nếu không thì",
-    "definition": "Điều kiện là câu hỏi có kết quả Đúng hoặc Sai. Nếu đúng thì làm việc bên trong. Nếu có nhánh nếu không thì, máy làm nhánh đó khi điều kiện sai.",
-    "example": "Nếu trời mưa thì mang ô, nếu không thì không cần mang ô.",
+    "title": "Nếu… thì…",
+    "definition": "Máy xem một việc có xảy ra không rồi mới làm theo lệnh. Mỗi cách trả lời có thể dẫn đến một việc khác.",
+    "example": "Nếu trời mưa thì Mây mở ô. Nếu trời tạnh thì Mây gấp ô lại.",
     "blocks": [
      [
       "ct",
@@ -115,9 +115,9 @@ const books = [
     "visual": "<div class=\"emoji\">🌧️ → ☂️　☀️ → 🚶</div>"
    },
    {
-    "title": "Vòng lặp và VÀ",
-    "definition": "Vòng lặp giúp máy làm lại một việc. VÀ nghĩa là tất cả điều kiện phải đúng.",
-    "example": "Trong dự án chú rồng, cả bốn máy tính phải bật thì điểm mới tăng.",
+    "title": "Lặp lại và VÀ",
+    "definition": "Lặp lại là làm một việc nhiều lần. VÀ nghĩa là phải đủ tất cả những điều đã nêu.",
+    "example": "Cả 4 máy cùng bật thì Mây được lấy điểm. Lấy 1 điểm mỗi lần, lặp lại 3 lần, Mây có 3 điểm.",
     "blocks": [
      [
       "ev",
@@ -145,26 +145,26 @@ const books = [
   ]
  },
  {
-  "title": "Robot và công nghệ đeo",
+  "title": "Rô-bốt và đèn nhỏ",
   "items": [
    {
-    "title": "Robot",
-    "definition": "Robot là máy có thể làm nhiệm vụ theo chương trình.",
-    "example": "Robot hút bụi chạy theo chương trình để dọn nhà.",
+    "title": "Rô-bốt làm gì?",
+    "definition": "Rô-bốt là máy làm theo các lệnh đã được chỉ cho nó.",
+    "example": "Rô-bốt hút bụi có thể chạy quanh phòng để hút bụi.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🤖 → 🧹</div>"
    },
    {
-    "title": "Công nghệ đeo",
-    "definition": "Thiết bị điện tử thông minh có thể đeo trên người. Một số thiết bị đo tín hiệu cơ thể.",
-    "example": "Đồng hồ thông minh có thể đếm bước chân hoặc đo nhịp tim. Kính thông minh có thể hiện thông tin.",
+    "title": "Đồ công nghệ em đeo được",
+    "definition": "Có những đồ điện tử em đeo được trên người. Chúng được gọi là thiết bị đeo.",
+    "example": "Em đeo đồng hồ thông minh trên tay. Đồng hồ đếm xem em đi được bao nhiêu bước.",
     "blocks": [],
     "visual": "<div class=\"emoji\">⌚ → 👣　👓 → ℹ️</div>"
    },
    {
-    "title": "imagiCharm và tọa độ",
-    "definition": "imagiCharm là phụ kiện lập trình được, có 64 đèn LED xếp thành 8 hàng và 8 cột. Tọa độ là địa chỉ của một ô; các số từ 0 đến 7.",
-    "example": "Ô có tọa độ (2, 3) nằm ở cột 2, hàng 3 khi đếm từ 0.",
+    "title": "Tìm ô đèn trên imagiCharm",
+    "definition": "Móc đeo này có 8 cột và 8 hàng đèn. Các số ở mép bảng bắt đầu từ 0. Cặp số chỉ chỗ của ô gọi là tọa độ.",
+    "example": "Muốn tìm ô (2, 3), em tìm cột 2 ở trên. Dò xuống đến hàng 3 ở bên trái.",
     "blocks": [
      [
       "mo",
@@ -180,9 +180,9 @@ const books = [
     "visual": "<svg viewbox=\"0 0 230 230\" width=\"230\"><text font-size=\"11\" text-anchor=\"middle\" x=\"32\" y=\"15\">0</text><text font-size=\"11\" x=\"10\" y=\"36\">0</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"20\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"57\" y=\"15\">1</text><text font-size=\"11\" x=\"10\" y=\"61\">1</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"45\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"45\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"82\" y=\"15\">2</text><text font-size=\"11\" x=\"10\" y=\"86\">2</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"70\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"70\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"107\" y=\"15\">3</text><text font-size=\"11\" x=\"10\" y=\"111\">3</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"95\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"95\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"132\" y=\"15\">4</text><text font-size=\"11\" x=\"10\" y=\"136\">4</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"120\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"157\" y=\"15\">5</text><text font-size=\"11\" x=\"10\" y=\"161\">5</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"145\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"145\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"182\" y=\"15\">6</text><text font-size=\"11\" x=\"10\" y=\"186\">6</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"170\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"170\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"207\" y=\"15\">7</text><text font-size=\"11\" x=\"10\" y=\"211\">7</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"145\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"170\" y=\"195\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"195\" y=\"195\"></rect></svg>"
    },
    {
-    "title": "Python và nhấp nháy",
-    "definition": "Python là ngôn ngữ lập trình. Ta có thể viết lệnh để bật đèn hoặc đổi tốc độ nhấp nháy.",
-    "example": "Đèn trên móc khóa sáng rồi tắt nhiều lần.",
+    "title": "Ra lệnh cho đèn nháy",
+    "definition": "Python là một cách viết lệnh cho máy tính. Em có thể viết lệnh bật đèn, tắt đèn và chờ.",
+    "example": "Bật đèn, chờ, rồi tắt đèn. Lặp lại như vậy, đèn sẽ nhấp nháy.",
     "blocks": [
      [
       "lo",
@@ -200,26 +200,26 @@ const books = [
   ]
  },
  {
-  "title": "Con người và micro:bit",
+  "title": "Máy đếm bước",
   "items": [
    {
-    "title": "Công nghệ nano và phỏng sinh học",
-    "definition": "Công nghệ nano làm việc với vật chất rất nhỏ. Phỏng sinh học (Bionics) học cách tự nhiên hoạt động để tạo công nghệ.",
-    "example": "Học cách động vật sống dưới đất làm mát hang để thiết kế nhà.",
+    "title": "Học từ thiên nhiên",
+    "definition": "Con người nhìn cách cây cối, con vật hoạt động để làm ra đồ dùng. Cách học ấy gọi là phỏng sinh học.",
+    "example": "Nhìn cánh chim để nghĩ cách làm cánh máy bay. Còn công nghệ nano làm việc với những hạt nhỏ đến mức mắt thường không thấy được.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🐾 → 🏠</div>"
    },
    {
-    "title": "Cyborg và Android",
-    "definition": "Cyborg là sinh vật sống có thêm bộ phận công nghệ hỗ trợ. Android là robot được thiết kế giống người.",
-    "example": "Người có thiết bị trợ tim cấy trong cơ thể là ví dụ về cyborg theo giáo trình; robot hình người là android.",
+    "title": "Người hay rô-bốt?",
+    "definition": "Rô-bốt trông giống người được gọi là Android. Người có thêm bộ phận máy giúp cơ thể hoạt động có thể được gọi là Cyborg.",
+    "example": "Một bên là rô-bốt có gương mặt giống người. Bên kia là người có máy giúp tim đập đều.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🧑 + ⚙️　|　🤖</div>"
    },
    {
-    "title": "micro:bit",
-    "definition": "micro:bit là máy tính nhỏ có nút A, B và bảng 25 đèn LED (5 × 5).",
-    "example": "Bấm nút A để hiện trái tim.",
+    "title": "Máy tính tí hon",
+    "definition": "micro:bit là một máy tính nhỏ. Nó có hai nút A, B và bảng đèn gồm 5 hàng, mỗi hàng 5 đèn.",
+    "example": "Trong trò chơi này, bấm nút A để xem trái tim. Bấm nút B để xem số bước.",
     "blocks": [
      [
       "ev",
@@ -235,9 +235,9 @@ const books = [
     "visual": "<svg viewbox=\"0 0 155 155\" width=\"155\"><text font-size=\"11\" text-anchor=\"middle\" x=\"32\" y=\"15\">0</text><text font-size=\"11\" x=\"10\" y=\"36\">0</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"20\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"20\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"20\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"20\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"57\" y=\"15\">1</text><text font-size=\"11\" x=\"10\" y=\"61\">1</text><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"45\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"45\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"45\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"45\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"45\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"82\" y=\"15\">2</text><text font-size=\"11\" x=\"10\" y=\"86\">2</text><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"70\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"70\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"70\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"70\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"70\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"107\" y=\"15\">3</text><text font-size=\"11\" x=\"10\" y=\"111\">3</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"95\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"95\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"95\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"95\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"95\"></rect><text font-size=\"11\" text-anchor=\"middle\" x=\"132\" y=\"15\">4</text><text font-size=\"11\" x=\"10\" y=\"136\">4</text><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"20\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"45\" y=\"120\"></rect><rect fill=\"#ef4444\" height=\"23\" rx=\"4\" width=\"23\" x=\"70\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"95\" y=\"120\"></rect><rect fill=\"#cbd5e1\" height=\"23\" rx=\"4\" width=\"23\" x=\"120\" y=\"120\"></rect></svg>"
    },
    {
-    "title": "Sự kiện và cảm biến",
-    "definition": "Sự kiện là việc xảy ra làm chương trình chạy. Cảm biến giúp thiết bị nhận biết chuyển động, ánh sáng hoặc nhiệt độ.",
-    "example": "Lắc micro:bit để hiện một số ngẫu nhiên. Cảm biến chuyển động giúp đếm bước chân.",
+    "title": "Máy biết em lắc bằng cách nào?",
+    "definition": "Cảm biến giúp máy nhận ra chuyển động. Khi em lắc máy, chương trình có thể bắt đầu làm một việc.",
+    "example": "Em lắc máy và một con số hiện ra. Việc em lắc máy được gọi là một sự kiện.",
     "blocks": [
      [
       "ev",
@@ -253,9 +253,9 @@ const books = [
     "visual": "<div class=\"emoji\">✋ ↔ 📟 → 🔢</div>"
    },
    {
-    "title": "Đếm bước chân",
-    "definition": "Biến lưu số bước chân. Mỗi lần phát hiện một chuyển động phù hợp, chương trình có thể tăng số bước.",
-    "example": "Ban đầu có 0 bước. Sau một lần lắc mô phỏng, số bước tăng lên 1.",
+    "title": "Đếm từng bước",
+    "definition": "Máy có một hộp nhớ tên là Số bước. Mỗi khi nhận ra một bước mới, máy cộng thêm 1.",
+    "example": "Đang có 2 bước. Em đi thêm 1 bước. Bây giờ hộp nhớ ghi số 3.",
     "blocks": [
      [
       "ev",
@@ -288,12 +288,12 @@ const books = [
   ]
  },
  {
-  "title": "Sáng tạo dự án",
+  "title": "Gấu Đỏ lên sân khấu",
   "items": [
    {
-    "title": "Dự án lập trình",
-    "definition": "Dự án là sản phẩm em tự tạo bằng những kiến thức đã học.",
-    "example": "Em có thể tạo nhân vật, vẽ nền hoặc lập trình đèn LED.",
+    "title": "Em tự làm một trò chơi",
+    "definition": "Khi em nghĩ ra và làm một sản phẩm, em đang làm một dự án. Em có thể bắt đầu từ một việc nhỏ.",
+    "example": "Em vẽ Gấu Đỏ. Sau đó, em chỉ cho bạn ấy cách chào khán giả.",
     "blocks": [
      [
       "ev",
@@ -314,9 +314,9 @@ const books = [
     "visual": "<div class=\"emoji\">🎨 → 🧩 → 💻</div>"
    },
    {
-    "title": "Thứ tự câu lệnh",
-    "definition": "Máy thực hiện các lệnh trong một nhóm theo thứ tự từ trên xuống.",
-    "example": "Giống như mang tất trước rồi mới mang giày.",
+    "title": "Việc nào làm trước?",
+    "definition": "Máy làm từng lệnh từ trên xuống. Đổi chỗ hai lệnh có thể làm câu chuyện khác đi.",
+    "example": "Gấu Đỏ nói xin chào, chờ 1 giây, rồi nói tạm biệt. Nhờ có lệnh Chờ, em đọc kịp lời chào.",
     "blocks": [
      [
       "ev",
@@ -344,19 +344,19 @@ const books = [
   ]
  },
  {
-  "title": "Thực tế tăng cường – AR",
+  "title": "Căn phòng có phép màu",
   "items": [
    {
-    "title": "AR",
-    "definition": "AR thêm hình ảnh hoặc thông tin ảo vào môi trường thật mà em đang nhìn.",
-    "example": "Camera điện thoại hiện thêm một chú mèo ảo trên bàn thật.",
+    "title": "AR thêm gì vào cảnh thật?",
+    "definition": "Em nhìn căn phòng thật qua màn hình. Máy có thể thêm vào đó một hình chỉ có trên màn hình. Đó là AR, hay thực tế tăng cường.",
+    "example": "Chiếc bàn là thật. Chú mèo trên bàn chỉ hiện ra khi em nhìn qua máy.",
     "blocks": [],
     "visual": "<div class=\"pair\"><div class=\"state\">🏠<br/>Phòng thật</div><div class=\"state on\">🏠 + 🐱<br/>Thêm mèo ảo</div></div>"
    },
    {
-    "title": "Chạm và điểm",
-    "definition": "Điều kiện chạm kiểm tra hai nhân vật có chạm nhau không. Biến điểm lưu điểm của trò chơi.",
-    "example": "Trong dự án Ectoplasm, tia chạm ma thì ma ẩn và điểm tăng ngẫu nhiên từ 1 đến 3. Đây là trò chơi trên màn hình, không phải AR thật.",
+    "title": "Chạm để ghi điểm",
+    "definition": "Máy kiểm tra xem em đã chạm trúng bạn ma chưa. Nếu chạm trúng, bạn ma ẩn đi và em được thêm điểm.",
+    "example": "Em có 2 điểm. Bạn ma tặng 3 điểm. Em có tất cả 5 điểm.",
     "blocks": [
      [
       "ct",
@@ -377,9 +377,9 @@ const books = [
     "visual": "<div class=\"emoji\">✨ → 👻 → ⭐</div>"
    },
    {
-    "title": "Ngẫu nhiên",
-    "definition": "Ngẫu nhiên nghĩa là máy chọn một giá trị trong khoảng cho trước mà em không biết trước kết quả.",
-    "example": "Giống như tung xúc xắc. Chọn từ 1 đến 3 có thể ra 1, 2 hoặc 3.",
+    "title": "Ngẫu nhiên là gì?",
+    "definition": "Máy chọn một số mà em chưa biết trước. Cách chọn đó gọi là ngẫu nhiên.",
+    "example": "Máy chọn từ 1 đến 3. Lần này em có thể được 1, 2 hoặc 3 điểm.",
     "blocks": [
      [
       "ct",
@@ -397,26 +397,26 @@ const books = [
   ]
  },
  {
-  "title": "Thực tế ảo – VR",
+  "title": "Sở thú trong máy tính",
   "items": [
    {
-    "title": "VR",
-    "definition": "VR là môi trường được máy tính mô phỏng. Em có thể nhìn và khám phá một thế giới khác.",
-    "example": "Tham quan sở thú ảo trên máy tính hoặc qua kính VR phù hợp.",
+    "title": "Sở thú trong máy tính",
+    "definition": "Trong thế giới VR, máy tính tạo ra cả khung cảnh để em khám phá. VR còn gọi là thực tế ảo.",
+    "example": "Em có thể nhìn quanh một sở thú mà máy tính vẽ ra, dù em vẫn đang ngồi trong lớp.",
     "blocks": [],
     "visual": "<div class=\"pair\"><div class=\"state\">🏠<br/>Phòng thật</div><div class=\"state on\">🌳 🦒 🦁<br/>Thế giới sở thú ảo</div></div>"
    },
    {
-    "title": "Môi trường 3D",
-    "definition": "Vật 3D có chiều dài, chiều rộng và chiều cao. Em có thể nhìn từ nhiều phía.",
-    "example": "Trong CoSpaces Edu, em thêm con vật, đổi kích thước và xoay nó.",
+    "title": "Nhìn từ nhiều phía",
+    "definition": "Đồ vật 3D có chiều dài, chiều rộng và chiều cao. Em có thể xoay nó để xem mặt trước, mặt bên và mặt sau.",
+    "example": "Trong CoSpaces Edu, em có thể xoay một chú voi hay làm chú voi lớn hơn.",
     "blocks": [],
     "visual": "<div class=\"emoji\">🐘 ↔ 🔄</div>"
    },
    {
-    "title": "Sự kiện nhấp chuột",
-    "definition": "Khi em nhấp vào nhân vật, chương trình có thể thực hiện một việc.",
-    "example": "Nhấp vào con vật trong sở thú ảo để nó nói xin chào.",
+    "title": "Chạm là có lời chào",
+    "definition": "Khi em bấm vào một nhân vật, máy có thể chạy lệnh ngay. Cái bấm của em là một sự kiện.",
+    "example": "Em chạm vào Sư Tử. Sư Tử liền nói xin chào.",
     "blocks": [
      [
       "ev",
@@ -436,183 +436,205 @@ const books = [
 ];
 const questions = [
  [
-  "Âm thanh được tạo ra khi nào?",
+  "Vì sao dây đàn phát ra tiếng?",
   [
-   "Vật rung",
-   "Vật đổi màu"
+   "Dây rung",
+   "Dây đổi màu"
   ],
-  "Vật rung tạo ra âm thanh. Ví dụ dây đàn rung khi em gảy.",
+  "Dây rung nên em nghe thấy tiếng đàn.",
   0
  ],
  [
-  "Muốn tiếng bổng hơn, em làm gì?",
+  "Muốn tiếng cao hơn, dây cần làm gì?",
   [
-   "Tăng biên độ",
-   "Tăng tần số"
+   "Bật ra xa hơn",
+   "Rung nhanh hơn"
   ],
-  "Tần số tăng nghĩa là vật rung nhanh hơn, âm cao hơn.",
+  "Dây rung nhanh hơn thì tiếng cao hơn. Khi đó, tần số lớn hơn.",
   1
  ],
  [
-  "Muốn âm to hơn, em làm gì?",
+  "Muốn tiếng đàn to hơn, em gảy thế nào?",
   [
-   "Tăng biên độ",
-   "Giảm tần số"
+   "Gảy mạnh hơn",
+   "Gảy nhẹ hơn"
   ],
-  "Biên độ là độ lớn của dao động. Dao động mạnh hơn thì âm thường to hơn.",
+  "Gảy mạnh làm dây bật ra xa hơn. Biên độ lớn hơn nên tiếng to hơn.",
   0
  ],
  [
-  "Đĩa CD lưu âm thanh bằng gì?",
+  "Đĩa CD lưu tiếng đàn bằng gì?",
   [
-   "Dữ liệu số 0 và 1",
-   "Rãnh âm tương tự"
+   "Các số 0 và 1",
+   "Rãnh như đĩa than"
   ],
-  "CD lưu dữ liệu kỹ thuật số; đĩa than lưu âm bằng rãnh.",
+  "Đĩa CD lưu âm thanh bằng số. Đĩa than có rãnh nhỏ.",
   0
  ],
  [
-  "Biến dùng để làm gì?",
+  "Hộp có tên “Điểm” giúp máy làm gì?",
   [
-   "Lưu thông tin",
-   "Chỉ đổi màu nhân vật"
+   "Nhớ số điểm",
+   "Đổi màu của Mây"
   ],
-  "Biến giống chiếc hộp có tên, chứa thông tin có thể thay đổi.",
+  "Hộp nhớ số điểm gọi là một biến. Số trong hộp có thể đổi.",
   0
  ],
  [
-  "Điểm đang là 2. Thay đổi điểm thêm 1 thì được mấy?",
+  "Em có 2 sao. Thêm 1 sao là mấy sao?",
   [
-   "2",
-   "3"
+   "2 sao",
+   "3 sao"
   ],
-  "Thêm 1 vào 2 được 3. Giá trị cũ thay đổi.",
+  "Hai thêm một là ba. Hộp điểm đổi từ 2 thành 3.",
   1
  ],
  [
-  "Máy đang tắt. Biến máy đang bật có giá trị gì?",
+  "Máy đang tắt. Nói “Máy đang bật” có đúng không?",
   [
    "Sai",
    "Đúng"
   ],
-  "Máy chưa bật nên biến máy đang bật là Sai.",
+  "Máy đang tắt nên câu “Máy đang bật” là sai.",
   0
  ],
  [
-  "Phép VÀ: máy 1 bật, máy 2 tắt. Cả hai đã bật chưa?",
+  "Máy 1 bật. Máy 2 tắt. Cả hai đã bật chưa?",
   [
    "Rồi",
    "Chưa"
   ],
-  "Phép VÀ chỉ Đúng khi cả hai điều kiện đều Đúng.",
+  "Cần máy 1 VÀ máy 2 cùng bật. Vẫn còn một máy tắt.",
   1
  ],
  [
-  "Lặp 3 lần lệnh thêm 1 điểm, bắt đầu từ 0. Có mấy điểm?",
+  "Bắt đầu từ 0. Thêm 1 điểm ba lần. Em có mấy điểm?",
   [
-   "3",
-   "1"
+   "3 điểm",
+   "1 điểm"
   ],
-  "Mỗi lượt thêm 1: 0 → 1 → 2 → 3.",
+  "Mỗi lần thêm 1. Đếm cùng Mây nhé! Một, hai, ba.",
   0
  ],
  [
-  "Thiết bị nào là công nghệ đeo?",
+  "Em có thể đeo món nào trên tay?",
   [
-   "Máy tính bàn",
+   "Máy tính để bàn",
    "Đồng hồ thông minh"
   ],
-  "Đồng hồ thông minh được đeo trên cổ tay.",
+  "Đồng hồ thông minh là thiết bị đeo. Nó còn đếm được bước chân.",
   1
  ],
  [
-  "imagiCharm có bảng đèn kích thước nào?",
+  "Bảng đèn trái tim có mấy hàng, mấy cột?",
   [
-   "8 × 8",
-   "5 × 5"
+   "8 hàng, 8 cột",
+   "5 hàng, 5 cột"
   ],
-  "imagiCharm có 64 đèn, xếp thành 8 hàng và 8 cột.",
+  "Bảng imagiCharm có 8 hàng và 8 cột. Đếm cả số 0 nhé!",
   0
  ],
  [
-  "Tọa độ giúp em biết điều gì?",
+  "Cột 2, hàng 3 cho em biết điều gì?",
   [
-   "Vị trí ô đèn",
-   "Âm thanh to hay nhỏ"
+   "Ô đèn cần tìm",
+   "Tiếng đàn to hay nhỏ"
   ],
-  "Tọa độ chỉ vị trí ô theo hai số.",
+  "Cặp số giúp em tìm đúng ô. Cặp số ấy gọi là tọa độ.",
   0
  ],
  [
-  "Phỏng sinh học học ý tưởng từ đâu?",
+  "Nhìn chim bay để làm cánh máy bay. Ta học từ đâu?",
   [
    "Thiên nhiên",
-   "Chỉ từ máy tính"
+   "Trò chơi trên máy"
   ],
-  "Phỏng sinh học học cách sinh vật hoạt động để tạo công nghệ.",
+  "Học cách chim bay để làm cánh máy bay là một ví dụ về phỏng sinh học.",
   0
  ],
  [
-  "micro:bit có thể nhận biết khi em lắc không?",
+  "micro:bit có biết khi em lắc nó không?",
   [
    "Không",
    "Có"
   ],
-  "Cảm biến chuyển động giúp micro:bit nhận biết thao tác lắc.",
+  "Máy có cảm biến giúp nhận ra một lần lắc.",
   1
  ],
  [
-  "Muốn đếm bước chân, biến bước chân cần làm gì mỗi bước?",
+  "Rô-bốt đi thêm 1 bước. Máy cần làm gì?",
   [
-   "Tăng thêm 1",
-   "Luôn đặt về 0"
+   "Cộng thêm 1",
+   "Xóa hết số bước"
   ],
-  "Mỗi bước thêm 1 để lưu tổng số bước.",
+  "Máy cộng thêm 1 để nhớ đúng số bước đã đi.",
   0
  ],
  [
-  "Muốn nhân vật chào rồi tạm biệt, lệnh nào trước?",
+  "Khi vừa lên sân khấu, Gấu Đỏ nói gì trước?",
   [
-   "Nói Tạm biệt",
-   "Nói Xin chào"
+   "Tạm biệt!",
+   "Xin chào!"
   ],
-  "Máy thực hiện lệnh theo thứ tự từ trên xuống.",
+  "Máy làm lệnh ở trên trước. Gấu Đỏ chào rồi mới tạm biệt.",
   1
  ],
  [
-  "Thấy hình con mèo ảo trong phòng thật qua camera là gì?",
+  "Bàn thật, mèo ảo. Đây là gì?",
   [
    "AR",
    "VR"
   ],
-  "AR thêm hình ảnh ảo vào môi trường thật.",
+  "AR thêm mèo ảo vào cảnh thật. Em vẫn thấy chiếc bàn thật.",
   0
  ],
  [
-  "Chọn ngẫu nhiên từ 1 đến 3 có thể ra số nào?",
+  "Bạn ma cho 1, 2 hoặc 3 điểm. Em có thể nhận số nào?",
   [
-   "4",
-   "2"
+   "4 điểm",
+   "2 điểm"
   ],
-  "Máy chỉ chọn trong khoảng 1, 2, 3.",
+  "Máy chỉ có thể chọn 1, 2 hoặc 3. Em chưa biết trước số nào.",
   1
  ],
  [
-  "Tham quan sở thú hoàn toàn do máy tính tạo là gì?",
+  "Cả sở thú do máy tính tạo ra. Đó là gì?",
   [
    "VR",
    "AR"
   ],
-  "VR mô phỏng một môi trường khác.",
+  "VR cho em khám phá thế giới do máy tính tạo ra.",
   0
  ],
  [
-  "Muốn con vật nói khi em bấm vào nó, dùng sự kiện nào?",
+  "Em muốn Sư Tử chào khi em chạm vào bạn ấy. Chọn lệnh nào?",
   [
    "Khi bắt đầu",
-   "Khi nhấp vào con vật"
+   "Khi chạm Sư Tử"
   ],
-  "Sự kiện nhấp chuột chạy lệnh khi em bấm vào nhân vật.",
+  "Cái chạm của em làm Sư Tử cất lời chào. Cái chạm là một sự kiện.",
   1
  ]
+];
+const clues = [
+ "Khi em chặn dây, tiếng đàn tắt. Lúc đó dây còn rung không?",
+ "Nhớ hai dây đàn. Dây nào rung nhiều lần hơn trong một giây?",
+ "Em thử vỗ tay nhẹ, rồi vỗ mạnh. Lần nào to hơn?",
+ "Nhớ lúc em nghe lại hai nốt đàn. Máy đã lưu hai nốt bằng số.",
+ "Khi em chơi, số nào cần được giữ lại?",
+ "Giơ 2 ngón tay. Giơ thêm 1 ngón rồi đếm nhé!",
+ "Màn hình tối. Máy đã bật chưa?",
+ "Hãy đếm xem có mấy màn hình đang sáng.",
+ "Giơ lần lượt từng ngón tay. Mỗi lần giơ thêm một ngón, đủ ba lần.",
+ "Món nào có dây vừa với cổ tay em?",
+ "Đếm từ 0 đến 7. Mỗi số là một hàng.",
+ "Khi vẽ tim, em dò từ số ở trên xuống số ở bên trái.",
+ "Chim sống và bay ở đâu?",
+ "Em vừa bấm Lắc. Rô-bốt có đi thêm một bước không?",
+ "Rô-bốt đã đi 2 bước. Đi thêm 1 bước thì được mấy bước?",
+ "Em nói gì khi vừa gặp một người bạn?",
+ "Mèo ảo xuất hiện nhưng phòng thật vẫn còn. Nhớ nút em dùng để thêm bạn ma nhé!",
+ "Đọc từ một đến ba. Số nào em vừa đọc?",
+ "Trong sở thú, cả cây cối và các bạn thú đều do máy tính tạo ra.",
+ "Lời chào xuất hiện ngay khi em làm gì?"
 ];

@@ -1,26 +1,24 @@
 # Đảo Rồng · Công nghệ 113
 
-**[Mở trò chơi](https://tdumii.github.io/cong-nghe-113/)**
+**[Chơi cùng Rồng Mây](https://tdumii.github.io/cong-nghe-113/)** · [Mã QR để chiếu](./qr.png) · [Mã QR in A4](./qr.pdf)
 
-Cùng Rồng Mây khám phá tám hòn đảo. Trò chơi dùng tiếng Việt, chạy trực tiếp trong trình duyệt trên máy tính, máy tính bảng và điện thoại. Không cần đăng nhập, camera, micro hay kính VR.
+## Em chơi thế nào?
 
-[Mã QR để chiếu trên lớp](./qr.png) · [Bản in A4](./qr.pdf)
+1. Bấm **Bắt đầu**. Cá voi con đang lạc mẹ. Em chạm vào dây đàn để giúp bạn ấy gọi mẹ nhé!
+2. Bấm **Nghe** để nghe lời chỉ dẫn. Bấm **Chỉ em** để bàn tay chỉ vào chỗ cần chạm.
+3. Em cứ thử. Nếu chưa đúng, Mây sẽ giúp em tìm cách sửa. Đọc xong thì bấm **Tiếp theo**.
+4. Khi Mây đố, em chọn một trong hai quả bóng. Chưa nhớ thì bấm **Mây gợi ý**. Ở đảo Tiếng đàn, em có thể gảy thử lại ngay dưới câu đố.
+5. Mỗi đảo tặng một ngôi sao và một món quà. Chạm vào Mây trên bản đồ để thử quà.
 
-## Cách chơi
+## Dành cho gia đình và thầy cô
 
-- Bấm **Bắt đầu** hoặc chọn bất kỳ hòn đảo nào trên bản đồ.
-- Vượt qua thử thách trên đảo. Chọn khinh khí cầu đúng để đưa Mây đi tiếp. Em có thể thử lại và đọc lời giải thích.
-- Ở Cổng Rồng, chạm từng khối hoặc kéo thả để xếp lệnh. Chạy thử và quan sát bốn máy tính.
-- Mỗi đảo tặng một phụ kiện. Chạm Rồng Mây trên bản đồ để mở Tủ đồ và chọn cách ăn mặc.
-- Bấm ngôi sao trên bản đồ để xem kết quả, ôn riêng câu cần nhớ hoặc luyện lại đủ 20 câu. Mở **Sổ tay** để xem kiến thức, ví dụ và khối lệnh minh họa.
+Tám đảo lần lượt giúp học sinh khám phá tiếng đàn, công tắc và hộp nhớ, hàng và cột, máy đếm bước, thứ tự lệnh, AR, VR và lập trình mở cổng. Trẻ có thể chọn riêng một đảo. Trò chơi không yêu cầu đăng nhập, micro, camera hoặc kính VR.
 
-## Dùng trong lớp
-
-Tiến độ được lưu trên trình duyệt của thiết bị, không gửi cho giáo viên. Nếu nhiều bạn dùng cùng một máy, chọn **Cài đặt → Chơi từ đầu** khi đổi lượt. Trình duyệt ở chế độ riêng tư có thể xóa tiến độ sau khi đóng.
-
-Có thể tắt âm thanh, bật nhạc nền hoặc giảm chuyển động. Trong phần khinh khí cầu, dùng phím 1 hoặc 2 để chọn và Enter để đi tiếp. Esc đóng cửa sổ đang mở hoặc trở về bản đồ.
+- Mở **Sổ tay** để đọc hoặc nghe 25 mục có ví dụ. Có thể tăng cỡ chữ, giảm chuyển động và tắt tiếng trò chơi. Nút **Nghe** vẫn dùng được khi tắt tiếng trò chơi.
+- Chọn ngôi sao trên bản đồ để xem tiến độ, ôn riêng câu cần nhớ hoặc luyện lại 20 câu. Lượt luyện giữ nguyên kết quả lần đầu.
+- Tiến độ chỉ lưu trên trình duyệt đang dùng. Không có bảng điểm gửi về máy giáo viên. Khi đổi học sinh trên cùng máy, vào **Cài đặt → Chơi từ đầu** và xác nhận.
+- Dùng phím 1 và 2 để chọn bóng, Enter để sang câu tiếp theo. Esc để đóng cửa sổ hoặc về bản đồ.
 
 ## Mã nguồn
 
-Trang tĩnh HTML, CSS và JavaScript. Mở `index.html` hoặc phục vụ thư mục này bằng máy chủ web tĩnh. Hình minh họa SVG và âm thanh tổng hợp chạy trên thiết bị. Phông chữ Baloo 2 và Nunito được lưu kèm giấy phép SIL Open Font License trong thư mục `assets`.
-
+Trang tĩnh HTML, CSS và JavaScript. Mở tệp `index.html` cùng các thư mục đi kèm hoặc dùng máy chủ web tĩnh. Hình minh họa SVG, phông Baloo 2 và Nunito được lưu tại `assets`. Giấy phép phông chữ nằm trong cùng thư mục. Lời đọc tiếng Việt được tạo trước bằng giọng tổng hợp Microsoft An và lưu dưới dạng MP3 trong `voice`. Trang chỉ tải từng đoạn khi cần.

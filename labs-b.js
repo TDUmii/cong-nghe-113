@@ -57,10 +57,7 @@
   labs[5] = (root, api) => {
     const script = ['Khi bắt đầu','Nói “Xin chào!”','Chờ 1 giây','Nói “Tạm biệt!”'];
     const {div,$,all,later,end}=scope(root,`
-      <div class="lb-guide">
-        <p><strong>Máy đọc lệnh từ trên xuống.</strong> Lệnh <b>Chờ</b> giúp khán giả đọc kịp lời chào.</p>
-        <p>Xếp 4 khối cho Gấu Đỏ chào → chờ 1 giây → tạm biệt.</p>
-      </div>
+      ${lessonBar()}
       <div class="lb-play">
         <div class="lb-theatre">${stage}<div class="lb-actor">${panda}</div><span class="lb-bubble" hidden></span></div>
         <div class="lb-script"><div class="lb-stack"></div><div class="lb-run"><button class="secondary lb-rewind" type="button">Xếp lại</button><button class="primary lb-go" type="button">▶ Diễn thử</button></div></div>
@@ -73,16 +70,19 @@
     function sync() {
       bubble.hidden=true;
       actor.classList.remove('lb-wave');
-      stack.innerHTML=repeat(4,i=>`<div class="lb-row"><span>${i+1}</span>${i<seq.length?`<button type="button" class="lb-block lb-c${seq[i]}" data-index="${i}" aria-label="Bỏ lệnh ${script[seq[i]]}">${script[seq[i]]} <b>×</b></button>`:`<span class="lb-empty">${i===seq.length?'Chọn lệnh bên dưới':''}</span>`}</div>`);
+      stack.innerHTML=repeat(4,i=>`<div class="lb-row"><span>${i+1}</span>${i<seq.length?`<button type="button" class="lb-block lb-c${seq[i]}" data-index="${i}" aria-label="Bỏ lệnh ${script[seq[i]]}">${script[seq[i]]} <b>×</b></button>`:`<span class="lb-empty">${i===seq.length?'Chọn khối bên dưới':''}</span>`}</div>`);
       all('[data-code]').forEach(b=>b.disabled=seq.includes(+b.dataset.code));
       go.disabled=seq.length!==4;
       undo.disabled=!seq.length;
-      if(!seq.length) msg.textContent='Chạm khối “Khi bắt đầu” để báo cho Gấu Đỏ biết lúc nào cần diễn.';
-      else if(seq.length===4) msg.textContent='Bấm Diễn thử. Nhìn khối sáng lên và xem Gấu Đỏ làm gì nhé!';
-      else if(seq.some((cmd,i)=>i!==cmd)) {
-        const first=seq.findIndex((cmd,i)=>i!==cmd);
-        msg.textContent=['Thiếu tín hiệu bắt đầu ở dòng 1.', 'Gấu Đỏ chưa nói “Xin chào!” ở dòng 2.', 'Hai lời nói nối nhau quá nhanh!'][first]+' Chạm khối đã xếp để lấy lại.';
-      } else msg.textContent=['','Đã có tín hiệu bắt đầu. Gấu Đỏ sẽ nói gì trước?','Nếu nói tiếp ngay, lời chào sẽ biến mất. Thêm một khoảng chờ nhé!','Khán giả đã kịp đọc. Giờ Gấu Đỏ có thể tạm biệt rồi.'][seq.length];
+      const error=seq.findIndex((cmd,i)=>cmd!==i);
+      if(error!==-1){
+        all('.lb-row')[error].classList.add('lb-fix');
+        msg.textContent=['Lá cờ phải đứng đầu.','Chào khán giả trước nhé.','Chờ một chút để bạn đọc kịp.','Giờ mới tạm biệt nhé!'][error];
+        api.coach('fix','[data-index="'+error+'"]');
+      }else{
+        msg.textContent=['Chọn từng khối ở dưới. Máy làm từ trên xuống.','Lá cờ báo hiệu bắt đầu.','Khán giả cần thời gian đọc lời chào.','Gấu Đỏ đã đợi 1 giây.','Máy sẽ làm theo thứ tự em vừa xếp.'][seq.length];
+        api.coach('dance'+seq.length,seq.length===4?'.lb-go':'[data-code="'+seq.length+'"]',null,!seq.length);
+      }
     }
     div.addEventListener('click',e=>{
       const b=e.target.closest('button');
@@ -99,8 +99,8 @@
       rows.forEach((r,n)=>r.classList.toggle('lb-hot',n===i));
       if(i===4){
         api.burst(actor);
-        msg.textContent='Lệnh Chờ giữ lời chào thêm 1 giây trước khi Gấu Đỏ tạm biệt!';
-        later(()=>api.win(),1100);
+        msg.textContent='Gấu Đỏ chờ 1 giây để em kịp đọc lời chào.';
+        api.win();
         return;
       }
       const cmd=seq[i];
@@ -108,11 +108,11 @@
         api.sfx('bad');
         playing=false;
         all('button').forEach(b=>b.disabled=b.hasAttribute('data-code'));
-        rows[i].classList.add('lb-fix');
+        rows[i].classList.add('lb-fix');api.coach('fix','[data-index="'+i+'"]');
         msg.textContent=['Bắt đầu bằng khối sự kiện màu xanh lá nhé!','Cho Gấu Đỏ nói “Xin chào!” trước nhé.','Chèn khoảng chờ vào giữa hai lời thoại nhé.','Đến lúc nói “Tạm biệt!” rồi.'][i]+' Chạm vào lệnh cần sửa.';
         return;
       }
-      msg.textContent=['Mở màn!','Lệnh Nói làm lời chào hiện ra.','Đang chờ 1 giây nên lời chào vẫn còn.','Hết thời gian chờ, Gấu Đỏ đổi lời thoại.'][cmd];
+      msg.textContent=['Mở màn!','Gấu Đỏ chào em.','Chờ 1 giây.','Gấu Đỏ tạm biệt.'][cmd];
       if(cmd===0)api.sfx('tap');
       else if(cmd===2)actor.classList.remove('lb-wave');
       else{
@@ -122,11 +122,11 @@
         api.tone(cmd===1?660:523,.16,.15);
         later(()=>api.tone(cmd===1?831:392,.18,.14),130);
       }
-      later(()=>play(i+1),[370,420,1000,800][cmd]);
+      later(()=>play(i+1),[550,650,1000,1100][cmd]);
     }
     go.onclick=()=>{
       if(playing || seq.length<4)return;
-      playing=true;
+      playing=true;api.coach('show',null);
       bubble.hidden=true;
       all('button').forEach(b=>b.disabled=true);
       all('.lb-fix').forEach(r=>r.classList.remove('lb-fix'));
@@ -189,10 +189,7 @@
   `);
   labs[6] = (root,api)=>{
     const {div,$,all,later,end}=scope(root,`
-      <div class="lb-guide">
-        <p><strong>AR thêm hình ảo vào cảnh thật.</strong> Ở đây, tranh căn phòng thay cho hình từ camera.</p>
-        <p>Bật AR để xem có gì mới, rồi chạm vào 5 bạn ma.</p>
-      </div>
+      ${lessonBar()}
       <div class="lb-camera">
         ${room}
         <div class="lb-scan"></div>
@@ -200,10 +197,10 @@
         <span class="lb-count" aria-live="polite"></span>
         <button type="button" class="lb-toggle" aria-pressed="false"><span></span> <b>Bật AR</b></button>
       </div>
-      <div class="lb-msg" role="status">Nhìn chiếc bàn và cửa sổ nhé. Khi bật AR, chúng có còn ở đó không?</div>`);
+      <div class="lb-msg" role="status">Đây là trò chơi giả làm AR. Nhớ nhìn cái bàn nhé!</div>`);
     const toggle=$('.lb-toggle'), layer=$('.lb-layer'), msg=$('.lb-msg'), count=$('.lb-count'), camera=$('.lb-camera');
     let caught=0,total=0;
-    const score=()=>count.textContent=`Đã tìm ${caught}/5  ·  ${total} điểm`;
+    const score=()=>count.textContent=`${caught}/5 bạn  ·  ${total} điểm`;
     const spots=[[17,41],[48,69],[78,47],[27,71],[58,31]].sort(()=>Math.random()-.5);
     function spawn(i){
       const b=document.createElement('button');
@@ -230,12 +227,13 @@
         plus.textContent='+'+earned;
         layer.append(plus);
         later(()=>{b.remove(); plus.remove()},800);
-        msg.textContent=`Bạn ma ẩn đi. Máy chọn ngẫu nhiên ${earned} điểm trong khoảng 1–3. Tổng điểm ${total-earned} + ${earned} = ${total}.`;
+        msg.textContent=`Bạn ma tặng ${earned} điểm. ${total-earned} + ${earned} = ${total}.`;
+        api.coach('give','.lb-spirit:enabled');
         if(caught<3)spawn(caught+2);
         if(caught===5){
           toggle.disabled=true;
-          msg.textContent=`Đủ 5 bạn! ${total-earned} + ${earned} = ${total} điểm. Các bạn ma biến mất, căn phòng vẫn còn!`;
-          later(()=>api.win(),1450);
+          msg.textContent=`Em được ${total} điểm. Máy chọn số điểm bất ngờ, gọi là ngẫu nhiên.`;
+          api.win();
         }
       };
     }
@@ -245,10 +243,12 @@
       toggle.setAttribute('aria-pressed',String(!layer.hidden));
       toggle.querySelector('b').textContent=layer.hidden?'Bật AR':'Tắt AR';
       camera.classList.toggle('lb-scanning',!layer.hidden);
-      msg.textContent=layer.hidden?'Tắt AR thì chỉ còn căn phòng. Bật lại để các bạn ma xuất hiện nhé!':'Bàn và cửa sổ vẫn còn! Chạm một bạn ma để nhận ngẫu nhiên 1, 2 hoặc 3 điểm.';
+      msg.textContent=layer.hidden?'Tắt AR thì chỉ còn phòng.':'Chiếc bàn vẫn ở đây. Các bạn ma được thêm vào!';
+      api.coach(layer.hidden?'aroff':'aron',layer.hidden?'.lb-toggle':'.lb-spirit:enabled');
     };
+    api.coach('aroff','.lb-toggle',null,true);
     layer.addEventListener('click',e=>{
-      if(e.target===layer) msg.textContent='Chưa chạm bạn ma nào nên điểm vẫn giữ nguyên. Thử lại nhé!';
+      if(e.target===layer) msg.textContent='Thử chạm vào một bạn ma nhé!';
     });
     for(let i=0;i<3;i++)spawn(i);
     score();
@@ -307,10 +307,7 @@
   labs[7] = (root,api)=>{
     const friends=[['Hà Mã','Hồ xanh','Ùm! Chào bạn nhé!',294,hippo],['Sư Tử','Đồng cỏ','Gừ gừ! Xin chào!',392,lion],['Gấu Đỏ','Rừng tre','Chào bạn, lại gặp rồi!',523,panda]];
     const {div,$,all,later,end}=scope(root,`
-      <div class="lb-guide">
-        <p><strong>Trong VR, máy tính tạo ra cả thế giới.</strong> Em sẽ thử nhìn quanh sở thú mô phỏng trên màn hình.</p>
-        <p>Kéo cảnh hoặc bấm ◀ ▶ để tìm và chạm vào 3 bạn thú.</p>
-      </div>
+      ${lessonBar()}
       <div class="lb-zoo" tabindex="0" aria-label="Sở thú ảo. Dùng phím mũi tên trái và phải để đổi cảnh.">
         <div class="lb-skies">${svg(1540,310,`<circle cx="280" cy="49" r="33" fill="#fff7ad"/>${repeat(9,i=>cloud(15+i*173,38+(i*57)%66,.7+(i%4)*.27))}`,'preserveAspectRatio="none"')}</div>
         <div class="lb-world">${panorama}
@@ -337,7 +334,14 @@
       $('.lb-left').disabled=at===0;
       $('.lb-right').disabled=at===2;
       if(sound)api.sfx('tap');
-      msg.textContent=visited.has(at)?`Đã chào ${visited.size}/3 bạn. Chọn nơi chưa có dấu tích để tìm bạn mới!`:sound?`Góc nhìn đã đổi sang ${friends[at][1]}. Chạm vào ${friends[at][0]} để bạn ấy chào em!`:'Sư Tử đang đợi em chạm vào. Lần chạm đó là sự kiện để bạn ấy nói “Xin chào!”';
+      guideZoo(!sound);
+    }
+    function guideZoo(initial=false){
+      if(visited.has(at)){
+        const goal=tabs.findIndex((_,i)=>!visited.has(i));
+        if(goal!==-1)api.coach('goto'+goal,'[data-dest="'+goal+'"]');
+      }else api.coach('zoo'+at,'.lb-animal[data-id="'+at+'"]',null,initial);
+      msg.textContent=visited.size?'Đã chào '+visited.size+' trong 3 bạn. Chọn nơi chưa có dấu ✓.':'Đây là sở thú ảo. Máy tính tạo ra cả cảnh và các con vật.';
     }
     $('.lb-left').onclick=()=>travel(at-1);
     $('.lb-right').onclick=()=>travel(at+1);
@@ -387,17 +391,16 @@
       void b.offsetWidth;
       b.classList.add('lb-jump');
       [1,1.5,1.2].forEach((v,n)=>later(()=>api.tone(hz*v,.15,.15),n*120));
-      msg.textContent=`Em chạm vào ${name} → lời chào hiện ra! Đã gặp ${visited.size}/3 bạn. Thử đổi góc nhìn nhé.`;
+      guideZoo();
+      if(api.audible())api.speak('wild'+i);
+      msg.textContent=`${name} vừa chào em! Đã gặp ${visited.size} trong 3 bạn.`;
       if(visited.size===3){
         finished=true;
-        msg.textContent='Đủ 3 bạn rồi! Mỗi lần em chạm là một sự kiện để con vật nói lời chào.';
-        later(()=>api.win(),1600);
+        msg.textContent='Chạm vào con vật là một sự kiện. Khi đó con vật chào em.';
+        api.win();
       }
     });
     travel(1,false);
     return end;
   };
 })();
-
-
-

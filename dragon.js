@@ -3,34 +3,34 @@
   'use strict';
   const chapters = [
     {
-      title: 'Chuẩn bị cho Mây',
-      purpose: 'Mây cần 3 điểm để mở cổng về nhà. <strong>Biến điểm</strong> ghi nhớ Mây đang có bao nhiêu điểm.',
-      task: 'Cho Mây bắt đầu với 0 điểm và 4 máy tắt (Sai).',
-      explain: ['Hộp điểm sẽ ghi số 0 khi bắt đầu.', 'Lá cờ báo cho Mây biết lúc nào bắt đầu.', '“Sai” nghĩa là máy đang tắt. Em không làm sai đâu!'],
+      title: 'Chuẩn bị',
+      purpose: 'Mây cần 3 điểm để về nhà.',
+      task: 'Lúc đầu có 0 điểm. Cả 4 máy đều tắt.',
+      explain: ['Hộp điểm sẽ ghi số 0 khi bắt đầu.', 'Lá cờ báo cho Mây biết lúc nào bắt đầu.', 'Lúc đầu, cả 4 máy đều tắt.'],
       indent: [0, 0, 0],
-      pieces: [['Đặt [điểm] thành [0]', 'var'], ['Khi bắt đầu', 'event'], ['Đặt [4 máy đang bật] thành [Sai]', 'var']],
+      pieces: [['Đặt [điểm] là [0]', 'var'], ['Khi bắt đầu', 'event'], ['Tắt [4 máy]', 'var']],
       solutions: [[1, 0, 2], [1, 2, 0]],
-      clues: ['Tìm khối sự kiện có lá cờ. Chương trình cần biết khi nào bắt đầu.', 'Sau lá cờ, em có thể đặt điểm hoặc tắt các máy trước.', 'Dùng nốt khối còn lại để chuẩn bị cả hai biến.'],
+      clues: ['Chọn lá cờ xanh để bắt đầu.', 'Chọn một trong hai khối hồng.', 'Chạm khối còn lại.'],
       finish: 'Đúng rồi! Biến điểm đã lưu số 0. Giờ hãy giúp Mây bật cả 4 máy.'
     },
     {
       title: 'Đánh thức 4 máy',
-      purpose: '<strong>Vòng lặp</strong> giúp Mây dùng lại cùng một nhóm lệnh cho cả 4 máy.',
-      task: 'Lặp 4 lần. Mỗi lượt đi đến máy tiếp theo, nếu chạm máy thì bật máy đó.',
-      explain: ['Đổi sang Đúng để màn hình sáng lên.', 'Các lệnh bên trong vòng lặp sẽ chạy 4 lần.', 'Mỗi lượt Mây sẽ đến một máy mới.', 'Mây chỉ bật máy khi đã chạm vào máy.'],
+      purpose: 'Lặp là làm lại một việc.',
+      task: 'Mỗi lượt bật 1 máy.',
+      explain: ['Bật máy để màn hình sáng lên.', 'Các lệnh bên trong vòng lặp sẽ chạy 4 lần.', 'Mỗi lượt Mây sẽ đến một máy mới.', 'Mây chỉ bật máy khi đã chạm vào máy.'],
       indent: [0, 1, 1, 2],
-      pieces: [['Đặt [máy đang bật] thành [Đúng]', 'var'], ['Lặp lại [4] lần', 'loop'], ['Đi đến máy tiếp theo', 'move'], ['Nếu chạm máy thì', 'loop']],
+      pieces: [['Bật [máy]', 'var'], ['Lặp lại [4] lần', 'loop'], ['Đi tới máy kế bên', 'move'], ['Nếu chạm máy', 'loop']],
       solutions: [[1, 2, 3, 0]],
-      clues: ['Bốn máy cùng cần một việc. Dùng vòng lặp để khỏi viết lại 4 lần.', 'Ở mỗi lượt, rồng phải đến bên máy trước.', 'Dùng điều kiện để kiểm tra rồng đã chạm máy chưa.', 'Khi chạm máy, hãy đổi biến máy đang bật thành Đúng.'],
+      clues: ['4 máy, vậy ta chọn Lặp lại 4 lần.', 'Ở mỗi lượt, rồng phải đến bên máy trước.', 'Dùng điều kiện để kiểm tra rồng đã chạm máy chưa.', 'Khi chạm máy, hãy đổi biến máy đang bật thành Đúng.'],
       finish: 'Mỗi lượt bật 1 máy. Sau 4 lượt, cả 4 máy đã sáng!'
     },
     {
       title: 'Mở cổng sao',
-      purpose: '<strong>Phép VÀ</strong> đòi hỏi cả 4 máy cùng bật. Chỉ cần 1 máy tắt là Mây chưa được cộng điểm.',
-      task: 'Kiểm tra 4 máy, rồi cộng 1 điểm mỗi lượt trong 3 lượt. Đủ 3 điểm thì mở cổng.',
+      purpose: 'Bật đủ 4 máy mới lấy được điểm.',
+      task: 'Đủ 3 điểm thì mở cổng.',
       explain: ['Cổng sẽ mở sau khi Mây kiểm tra đủ 3 điểm.', 'Mỗi lần cộng 1 điểm, một viên ngọc sẽ sáng.', 'Cả 4 máy phải cùng sáng thì Mây mới được cộng điểm.', 'So sánh điểm với 3 để biết đã mở cổng được chưa.', 'Lặp 3 lần để thắp sáng từng viên ngọc.'],
       indent: [0, 1, 2, 0, 1],
-      pieces: [['Mở cổng', 'look'], ['Thêm [1] vào [điểm]', 'var'], ['Nếu cả 4 máy đều [Đúng] thì', 'loop'], ['Nếu [điểm] = [3] thì', 'loop'], ['Lặp lại [3] lần', 'loop']],
+      pieces: [['Mở cổng', 'look'], ['Thêm [1 điểm]', 'var'], ['Nếu [4 máy] đều bật', 'loop'], ['Nếu đủ [3 điểm]', 'loop'], ['Lặp lại [3] lần', 'loop']],
       solutions: [[2, 4, 1, 3, 0]],
       clues: ['Kiểm tra trước xem cả 4 máy có cùng bật không. Đây là phép VÀ.', 'Cần cộng điểm 3 lần. Đặt vòng lặp trước phép cộng.', 'Bên trong vòng lặp, mỗi lượt chỉ cộng 1 điểm.', 'Ra khỏi vòng lặp, hãy so sánh điểm với 3.', 'Đã đủ năng lượng! Dùng lệnh mở cổng.'],
       finish: 'Đủ 4 máy và 3 điểm. Cổng mở, Mây được về nhà rồi!'
@@ -142,12 +142,13 @@
       done = busy = false;
       order = [];
       root.innerHTML = `<div class="dr-game">
-        <div class="dr-objective"><div><b>Chặng ${chapter + 1}/3</b> ${current.title}</div><p>${current.purpose}<span>${current.task}</span></p></div>
+        <div class="dr-objective"><div><b>Chặng ${chapter + 1}/3</b> ${current.title}</div><p>${current.purpose} ${current.task}</p></div>
+        ${lessonBar()}
         ${scene(api, chapter)}
         <div class="dr-line" role="status" aria-live="polite"></div>
         <div class="dr-console">
-          <div class="dr-bank"><div class="dr-caption">${icon('var')}Kho lệnh</div><div class="dr-pieces"></div></div>
-          <div class="dr-code"><div class="dr-caption">${icon('event')}Lệnh của em <span></span></div><div class="dr-pieces"></div></div>
+          <div class="dr-bank"><div class="dr-caption">${icon('var')}Chọn ở đây</div><div class="dr-pieces"></div></div>
+          <div class="dr-code"><div class="dr-caption">${icon('event')}Em đã xếp <span></span></div><div class="dr-pieces"></div></div>
         </div>
         <div class="dr-controls">
           <button type="button" class="secondary" data-op="hint">${icon('bulb')}Gợi ý</button>
@@ -161,7 +162,8 @@
       $$('.dr-terminal').forEach((m, i) => power(i, chapter ? chapter === 2 : null));
       $('.dr-hero').style.left = chapter === 2 ? '63.5%' : '9%';
       drawBlocks();
-      report('Chạm để xếp lệnh, chạm lại để gỡ. Xong thì bấm “Chạy thử”.');
+      report('Chạm một khối để xếp. Chạm lại để gỡ.');
+      showCue(true);
     }
     function piece(index, position) {
       const [text, kind] = current.pieces[index];
@@ -183,7 +185,7 @@
       $('.dr-bank .dr-pieces').innerHTML = current.pieces.map((_, i) => piece(i)).join('');
       $('.dr-code .dr-pieces').innerHTML = current.pieces.map((_, n) => {
         if (n < order.length) return piece(order[n], n);
-        return '<div class="dr-empty"><b>' + (n + 1) + '</b>' + (n === order.length ? 'Chọn lệnh…' : '') + '</div>';
+        return '<div class="dr-empty"><b>' + (n + 1) + '</b>' + (n === order.length ? 'Chờ em chọn…' : '') + '</div>';
       }).join('');
       $('.dr-code .dr-caption span').textContent = order.length + '/' + total;
       action('reset').disabled = !order.length || busy;
@@ -193,12 +195,34 @@
       action('next').hidden = !done;
       action('speed').setAttribute('aria-label', 'Tốc độ chạy ' + speed + ' lần. Nhấn để đổi tốc độ.');
     }
+    function showCue(initial=false) {
+      if(done||busy)return;
+      const choices=current.solutions;
+      let at=0,possible=choices;
+      while(at<order.length){
+        const keep=possible.filter(seq=>seq[at]===order[at]);
+        if(!keep.length)break;
+        possible=keep;at++;
+      }
+      if(at<order.length){
+        const el=$('[data-remove="'+at+'"]');
+        el.classList.add('dr-fix');api.coach('gatefix',el);
+        report('Chạm để gỡ khối số '+(at+1)+'.','fix');
+      }else if(at===current.pieces.length){
+        api.coach('ready',action('run'));
+        action('run').classList.add('ready-run');
+      }else{
+        action('run').classList.remove('ready-run');
+        api.coach('gate'+chapter+at,$('[data-pick="'+possible[0][at]+'"]'),null,initial);
+      }
+    }
     function changed(added) {
       api.sfx('tap');
       drawBlocks();
       if (order.length === current.pieces.length) report(['Bấm “Chạy thử” và xem các dấu hỏi đổi thành gì nhé!', 'Bấm “Chạy thử” rồi đếm xem Mây bật được mấy máy!', 'Bấm “Chạy thử” rồi xem ba viên ngọc sáng lên nhé!'][chapter]);
       else if (added != null) report(current.explain[added]);
       else report('Chọn lệnh tiếp theo. Chạm vào lệnh đã xếp để gỡ.');
+      showCue();
     }
     function guide(isHint) {
       let at = 0, paths = current.solutions;
@@ -222,17 +246,20 @@
           $(selector).classList.add('dr-mark');
         }
       }
-      report(note + current.clues[at], wrong ? 'fix' : 'help');
+      if(wrong)report('Chạm khối số '+(at+1)+' để gỡ ra nhé.','fix');
+      else report(current.clues[at], 'help');
+      if(isHint)api.point();
       return false;
     }
 
     async function run() {
       if (busy || done) return;
       if (!guide(false)) {
-        api.sfx('bad');
+        api.sfx('bad');showCue();api.point();
         return;
       }
       busy = true;
+      api.coach('watch',null);
       drawBlocks();
       api.sfx('tap');
       const frame = $('.dr-world').getBoundingClientRect();
@@ -251,7 +278,7 @@
           if (isScore) charge(0);
           else $$('.dr-terminal').forEach((m, i) => power(i, false));
           api.tone(isScore ? 554 : 440, .21, .12);
-          if (!await step(n, isScore ? 'Hộp điểm bắt đầu với số 0.' : 'Cả 4 máy đều tắt. Biến “máy đang bật” là Sai.', 1000)) return;
+          if (!await step(n, isScore ? 'Hộp điểm bắt đầu với số 0.' : 'Cả 4 máy đang tắt.', 1000)) return;
         }
       } else if (chapter === 1) {
         for (let i = 0; i < 4; i++) {
@@ -266,7 +293,7 @@
           if (!await step(3, 'Máy ' + (i + 1) + ' sáng lên. Biến “máy đang bật” là Đúng.', 770)) return;
         }
       } else {
-        if (!await step(0, 'Cả 4 máy đã bật nên điều kiện VÀ là Đúng.', 970)) return;
+        if (!await step(0, 'Cả 4 máy cùng bật. Mây được lấy điểm!', 970)) return;
         for (let i = 1; i <= 3; i++) {
           if (!await step(1, 'Lượt ' + i + '/3 · Thu năng lượng cho cổng sao.', 530)) return;
           charge(i);
@@ -274,12 +301,12 @@
           api.burst($$('.dr-score i')[i - 1]);
           if (!await step(2, 'Thêm 1 điểm. Bây giờ có ' + (i - 1) + ' + 1 = ' + i + ' điểm.', 840)) return;
         }
-        if (!await step(3, 'Đã đủ 3 điểm. Điều kiện mở cổng là Đúng.', 960)) return;
+        if (!await step(3, 'Đủ 3 điểm. Mở cổng được rồi!', 960)) return;
         $('.dr-gate').classList.add('dr-open');
         $('.dr-gate').setAttribute('aria-label', 'Cổng đã mở');
         api.burst($('.dr-gate'));
         api.sfx('good');
-        if (!await step(4, 'Cổng đã mở. Bay lên nào, rồng con!', 740)) return;
+        if (!await step(4, 'Mây về nhà rồi!', 740)) return;
         dragon.style.setProperty('--dr-travel', 880 / speed + 'ms');
         dragon.style.left = '90%';
         if (!await pause(920)) return;
@@ -291,12 +318,13 @@
       report(current.finish, 'ok');
       if (chapter < 2) {
         api.sfx('good');
+        api.coach('gateok'+chapter,action('next'));
         api.stage(chapter + 2);
         action('next').focus({preventScroll: true});
       } else {
         action('next').hidden = true;
         action('reset').disabled = true;
-        if (await pause(1100)) api.win();
+        api.coach('gateok2',null);api.win();
       }
     }
     function click(event) {
