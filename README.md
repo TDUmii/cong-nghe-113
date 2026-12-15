@@ -37,3 +37,8 @@ Thầy cô có thể gửi riêng một trong các đường dẫn sau để c�
 | [6 · Tìm ma AR](https://tdumii.github.io/cong-nghe-113/?dao=6) | Nhìn căn phòng trước và sau khi thêm hình ảo |
 | [7 · Sở thú VR](https://tdumii.github.io/cong-nghe-113/?dao=7) | Chạm vào từng bạn thú trong thế giới ảo |
 | [8 · Cổng Rồng](https://tdumii.github.io/cong-nghe-113/?dao=8) | Xếp lệnh để Mây mở cổng và về nhà |
+
+## Tài liệu lớp học
+
+- [Chọn đảo bằng 8 mã QR trên một trang A4](https://tdumii.github.io/cong-nghe-113/8-dao.pdf)
+- [Sổ tay gồm 25 mục có ví dụ](https://tdumii.github.io/cong-nghe-113/so-tay.pdf)
