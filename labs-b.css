@@ -6,7 +6,11 @@
 .lb-game button{font-family:inherit;font-weight:900;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .lb-game button:disabled{cursor:default}
 .lb-game button:focus-visible,.lb-zoo:focus-visible{outline:3px solid #ffbd15;outline-offset:3px;z-index:10}
-.lb-guide{font-size:clamp(15px,2.2cqw,18px);font-weight:850;text-align:center;margin:0 auto 12px;max-width:47em;text-wrap:balance}
+.lb-guide{font-size:clamp(15px,2.2cqw,18px);font-weight:850;text-align:center;margin:0 auto 11px;max-width:49em;text-wrap:balance}
+.lb-guide p{margin:0}
+.lb-guide p:first-child{color:#335873;font-size:clamp(14px,1.95cqw,16px);font-weight:750;line-height:1.3;margin-bottom:5px}
+.lb-guide strong{color:#0b655d;font-weight:1000}
+.lb-guide b{background:#ffe8a1;color:#633717;padding:0 .3em;border-radius:.42em;font-weight:1000}
 .lb-msg{font-size:clamp(14px,2.1cqw,16px);line-height:1.35;font-weight:800;margin:13px auto 0;color:#245571;text-wrap:balance;min-height:1.35em}
 .lb-play{display:grid;grid-template-columns:1.45fr 1fr;align-items:stretch;gap:14px}
 .lb-theatre,.lb-camera,.lb-zoo{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;border:3px solid #214664;background:#7165b0;box-shadow:0 4px #2146641c}
@@ -79,6 +83,8 @@
 .lb-right{right:3%}
 .lb-arrow:enabled:hover,.lb-tabs button:hover{background:#fff5a2;color:#193e5e}
 @container (max-width:600px){
+  .lb-guide{margin-bottom:8px;line-height:1.23}
+  .lb-guide p:first-child{line-height:1.22;margin-bottom:5px}
   .lb-play{grid-template-columns:1fr;gap:9px}
   .lb-theatre{min-height:0;height:clamp(130px,40cqw,185px)}
   .lb-theatre>svg{object-fit:cover}

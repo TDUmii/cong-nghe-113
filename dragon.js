@@ -3,31 +3,37 @@
   'use strict';
   const chapters = [
     {
-      title: 'Khởi động',
-      task: 'Bắt đầu chương trình, đặt điểm về 0 và cho cả 4 máy về trạng thái tắt (Sai).',
+      title: 'Chuẩn bị cho Mây',
+      purpose: 'Mây cần 3 điểm để mở cổng về nhà. <strong>Biến điểm</strong> ghi nhớ Mây đang có bao nhiêu điểm.',
+      task: 'Cho Mây bắt đầu với 0 điểm và 4 máy tắt (Sai).',
+      explain: ['Hộp điểm sẽ ghi số 0 khi bắt đầu.', 'Lá cờ báo cho Mây biết lúc nào bắt đầu.', '“Sai” nghĩa là máy đang tắt. Em không làm sai đâu!'],
       indent: [0, 0, 0],
       pieces: [['Đặt [điểm] thành [0]', 'var'], ['Khi bắt đầu', 'event'], ['Đặt [4 máy đang bật] thành [Sai]', 'var']],
       solutions: [[1, 0, 2], [1, 2, 0]],
       clues: ['Tìm khối sự kiện có lá cờ. Chương trình cần biết khi nào bắt đầu.', 'Sau lá cờ, em có thể đặt điểm hoặc tắt các máy trước.', 'Dùng nốt khối còn lại để chuẩn bị cả hai biến.'],
-      finish: 'Sẵn sàng! Điểm là 0, cả 4 máy đều tắt.'
+      finish: 'Đúng rồi! Biến điểm đã lưu số 0. Giờ hãy giúp Mây bật cả 4 máy.'
     },
     {
       title: 'Đánh thức 4 máy',
-      task: 'Lặp 4 lần. Mỗi lượt, cho rồng đến máy tiếp theo. Nếu chạm máy thì bật máy đó (Đúng).',
+      purpose: '<strong>Vòng lặp</strong> giúp Mây dùng lại cùng một nhóm lệnh cho cả 4 máy.',
+      task: 'Lặp 4 lần. Mỗi lượt đi đến máy tiếp theo, nếu chạm máy thì bật máy đó.',
+      explain: ['Đổi sang Đúng để màn hình sáng lên.', 'Các lệnh bên trong vòng lặp sẽ chạy 4 lần.', 'Mỗi lượt Mây sẽ đến một máy mới.', 'Mây chỉ bật máy khi đã chạm vào máy.'],
       indent: [0, 1, 1, 2],
       pieces: [['Đặt [máy đang bật] thành [Đúng]', 'var'], ['Lặp lại [4] lần', 'loop'], ['Đi đến máy tiếp theo', 'move'], ['Nếu chạm máy thì', 'loop']],
       solutions: [[1, 2, 3, 0]],
       clues: ['Bốn máy cùng cần một việc. Dùng vòng lặp để khỏi viết lại 4 lần.', 'Ở mỗi lượt, rồng phải đến bên máy trước.', 'Dùng điều kiện để kiểm tra rồng đã chạm máy chưa.', 'Khi chạm máy, hãy đổi biến máy đang bật thành Đúng.'],
-      finish: 'Cả 4 máy đã sáng! Một vòng lặp làm được việc của 4 lượt.'
+      finish: 'Mỗi lượt bật 1 máy. Sau 4 lượt, cả 4 máy đã sáng!'
     },
     {
       title: 'Mở cổng sao',
-      task: 'Khi cả 4 máy đều bật, lặp 3 lần để cộng mỗi lần 1 điểm. Sau vòng lặp, nếu đủ 3 điểm thì mở cổng.',
+      purpose: '<strong>Phép VÀ</strong> đòi hỏi cả 4 máy cùng bật. Chỉ cần 1 máy tắt là Mây chưa được cộng điểm.',
+      task: 'Kiểm tra 4 máy, rồi cộng 1 điểm mỗi lượt trong 3 lượt. Đủ 3 điểm thì mở cổng.',
+      explain: ['Cổng sẽ mở sau khi Mây kiểm tra đủ 3 điểm.', 'Mỗi lần cộng 1 điểm, một viên ngọc sẽ sáng.', 'Cả 4 máy phải cùng sáng thì Mây mới được cộng điểm.', 'So sánh điểm với 3 để biết đã mở cổng được chưa.', 'Lặp 3 lần để thắp sáng từng viên ngọc.'],
       indent: [0, 1, 2, 0, 1],
       pieces: [['Mở cổng', 'look'], ['Thêm [1] vào [điểm]', 'var'], ['Nếu cả 4 máy đều [Đúng] thì', 'loop'], ['Nếu [điểm] = [3] thì', 'loop'], ['Lặp lại [3] lần', 'loop']],
       solutions: [[2, 4, 1, 3, 0]],
       clues: ['Kiểm tra trước xem cả 4 máy có cùng bật không. Đây là phép VÀ.', 'Cần cộng điểm 3 lần. Đặt vòng lặp trước phép cộng.', 'Bên trong vòng lặp, mỗi lượt chỉ cộng 1 điểm.', 'Ra khỏi vòng lặp, hãy so sánh điểm với 3.', 'Đã đủ năng lượng! Dùng lệnh mở cổng.'],
-      finish: 'Cổng sao đã mở! Rồng có thể về nhà rồi.'
+      finish: 'Đủ 4 máy và 3 điểm. Cổng mở, Mây được về nhà rồi!'
     }
   ];
 
@@ -85,10 +91,10 @@
       <use href="#dr-lamp" x="28" y="-5"/><use href="#dr-lamp" x="59" y="-16"/><use href="#dr-lamp" x="961" y="-12"/><use href="#dr-lamp" x="989" y="3"/>
     </svg>`;
   }
-  function scene(api) {
+  function scene(api, chapter) {
     return `<div class="dr-world">
       ${landscape()}
-      <div class="dr-score">${icon('crystal')} <span>Điểm</span><strong>0 / 3</strong><i></i><i></i><i></i></div>
+      <div class="dr-score">${icon(chapter === 1 ? 'loop' : 'crystal')}<span>${chapter === 1 ? 'Máy bật' : 'Điểm'}</span><strong></strong>${chapter === 2 ? '<i></i><i></i><i></i>' : ''}${chapter === 0 ? '<span class="dr-off-goal">Máy tắt <b>?</b></span>' : ''}</div>
       <div class="dr-gate" role="img" aria-label="Cổng đang khóa">
         <div class="dr-arch"><div class="dr-doors"></div>
           <svg viewBox="0 0 40 43" aria-hidden="true"><path d="M10 23V15a10 10 0 0 1 20 0v8" fill="none" stroke="#fff0b5" stroke-width="6"/><rect x="3" y="18" width="34" height="23" rx="6" fill="#ffc340" stroke="#804231" stroke-width="2"/><path d="M7 22h26" stroke="#fff8af" stroke-width="3" stroke-linecap="round"/><path d="M17 32q-5-8 3-8t3 8l1 5h-8Z" fill="#804231"/></svg>
@@ -118,7 +124,7 @@
       bar.dataset.tone = tone;
     };
     function charge(n) {
-      $('.dr-score strong').textContent = (n == null ? '?' : n) + ' / 3';
+      $('.dr-score strong').textContent = chapter === 0 ? (n ?? '?') : n + ' / 3';
       $$('.dr-score i').forEach((gem, i) => gem.classList.toggle('dr-lit', i < n));
     }
     function power(index, value) {
@@ -128,14 +134,16 @@
       const status = value == null ? '?' : value ? 'Bật' : 'Tắt';
       machine.setAttribute('aria-label', 'Máy ' + (index + 1) + ' · ' + status);
       machine.querySelector('span').textContent = '· ' + status;
+      if (chapter === 0) $('.dr-off-goal b').textContent = value == null ? '?' : '4 / 4';
+      if (chapter === 1) $('.dr-score strong').textContent = $$('.dr-on').length + ' / 4';
     }
     function showChapter() {
       current = chapters[chapter];
       done = busy = false;
       order = [];
       root.innerHTML = `<div class="dr-game">
-        <div class="dr-objective"><div><b>Chặng ${chapter + 1}/3</b> ${current.title}</div><p>${current.task}</p></div>
-        ${scene(api)}
+        <div class="dr-objective"><div><b>Chặng ${chapter + 1}/3</b> ${current.title}</div><p>${current.purpose}<span>${current.task}</span></p></div>
+        ${scene(api, chapter)}
         <div class="dr-line" role="status" aria-live="polite"></div>
         <div class="dr-console">
           <div class="dr-bank"><div class="dr-caption">${icon('var')}Kho lệnh</div><div class="dr-pieces"></div></div>
@@ -153,7 +161,7 @@
       $$('.dr-terminal').forEach((m, i) => power(i, chapter ? chapter === 2 : null));
       $('.dr-hero').style.left = chapter === 2 ? '63.5%' : '9%';
       drawBlocks();
-      report('Chạm từng khối để xếp từ trên xuống. Chạm lại để gỡ.');
+      report('Chạm để xếp lệnh, chạm lại để gỡ. Xong thì bấm “Chạy thử”.');
     }
     function piece(index, position) {
       const [text, kind] = current.pieces[index];
@@ -185,11 +193,12 @@
       action('next').hidden = !done;
       action('speed').setAttribute('aria-label', 'Tốc độ chạy ' + speed + ' lần. Nhấn để đổi tốc độ.');
     }
-    function changed() {
+    function changed(added) {
       api.sfx('tap');
       drawBlocks();
-      if (order.length === current.pieces.length) report('Đã xếp đủ khối. Bấm “Chạy thử” để xem rồng làm gì!');
-      else report('Chọn lệnh tiếp theo, hoặc chạm một khối đã xếp để gỡ.');
+      if (order.length === current.pieces.length) report(['Bấm “Chạy thử” và xem các dấu hỏi đổi thành gì nhé!', 'Bấm “Chạy thử” rồi đếm xem Mây bật được mấy máy!', 'Bấm “Chạy thử” rồi xem ba viên ngọc sáng lên nhé!'][chapter]);
+      else if (added != null) report(current.explain[added]);
+      else report('Chọn lệnh tiếp theo. Chạm vào lệnh đã xếp để gỡ.');
     }
     function guide(isHint) {
       let at = 0, paths = current.solutions;
@@ -318,7 +327,7 @@
       else if (!done && (pick != null || remove != null)) {
         if (pick != null) order.push(Number(pick));
         else order.splice(Number(remove), 1);
-        changed();
+        changed(pick);
         if (event.detail === 0) ($('.dr-bank button:enabled') || action('run')).focus({preventScroll: true});
       }
     }
@@ -351,7 +360,7 @@
       if (inCode || inBank) {
         if (from !== -1) order.splice(from, 1);
         if (inCode) order.splice(target ? Number(target.dataset.remove) : order.length, 0, index);
-        changed();
+        changed(inCode ? index : null);
       }
       dragend();
     }

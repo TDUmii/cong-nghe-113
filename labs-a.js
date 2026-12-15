@@ -27,77 +27,159 @@
     <path d="M9 127q10 9 20 0m121 6q10 9 20 0m-65 14q6 5 15 0" fill="none" stroke="#c0faff" stroke-width="4" stroke-linecap="round"/>
     </g></svg>`;
   labs[1] = (root, api) => {
-    const $ = shell(root, 'music', `
-      <div class="la-head"><strong>Chỉnh sóng xanh trùng với sóng vàng để gọi cá voi.</strong><b class="la-count"></b></div>
-      <div class="la-sonar">
-        <div class="la-sea">${whale}<i></i><i></i><i></i></div>
-        <div class="la-scope">
-          <svg class="la-wave" viewBox="0 0 440 130" preserveAspectRatio="none" aria-hidden="true"><path id="la-tone-line"/><path id="la-goal-line"/></svg>
-          <div class="la-legend"><button class="la-sample" type="button">${speaker} Nghe mẫu</button><button class="la-mine" type="button">${speaker} Sóng của em</button></div>
-        </div>
-      </div>
-      <div class="la-dials">${['Tần số','Biên độ'].map((title,i) => `
-        <div><label for="la-dial${i}">${title}<span></span></label>
-        <input type="range" id="la-dial${i}" min="0" max="2" step="1" value="1" aria-label="${title}">
-        <div class="la-scale">${(i ? ['Nhỏ','Vừa','To'] : ['Trầm','Vừa','Cao']).map((v,j)=>`<button data-axis="${i}" data-value="${j}">${v}</button>`).join('')}</div></div>`).join('')}
-      </div>
-      <div class="la-foot"><span role="status"></span><button type="button" class="primary la-call">${speaker} Gọi cá voi</button></div>`);
-    const goals = [[2,0],[0,2],[1,1]];
-    let round = 0, locked = false, timer;
-    const read = () => [+$('#la-dial0').value, +$('#la-dial1').value];
-    const play = ([f,a]) => api.tone([220,330,440][f],0.52,[0.12,0.32,0.62][a]);
-    const drawWave = ([f,a]) => 'M'+Array.from({length:441},(_,x)=>x+','+(65+Math.sin(x*Math.PI*(f+2)*2/440)*[15,33,54][a]).toFixed(2)).join(' L');
-    function redraw() {
-      const actual = read(), target = goals[round];
-      $('.la-count').textContent = `Âm ${round+1}/3`;
-      $('#la-tone-line').setAttribute('d',drawWave(actual));
-      $('#la-goal-line').setAttribute('d',drawWave(target));
-      $('.la-sample').setAttribute('aria-label',`Nghe mẫu, tiếng ${['trầm','vừa','cao'][target[0]]}, âm lượng ${['nhỏ','vừa','to'][target[1]]}`);
-      actual.forEach((v,i) => {
-        const value = i ? ['Nhỏ','Vừa','To'][v] : ['Trầm','Vừa','Cao'][v];
-        const control = $('#la-dial'+i);
-        control.style.setProperty('--la-pct',v*50+'%');
-        control.setAttribute('aria-valuetext',value);
-        control.previousElementSibling.lastElementChild.textContent = i ? value : [220,330,440][v]+' Hz';
-        control.nextElementSibling.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(j===v)));
-      });
-      const f = target[0]-actual[0], a = target[1]-actual[1];
-      $('.la-foot span').textContent = f ? (f>0?'Tăng tần số để tiếng cao hơn.':'Giảm tần số để tiếng trầm hơn.') :
-        a ? (a>0?'Tăng biên độ cho âm to hơn.':'Giảm biên độ cho âm nhỏ hơn.') : 'Hai sóng trùng rồi. Gọi bạn ấy nào!';
-      $('.la-sonar').classList.toggle('la-match', !f && !a);
+    // Change just one property for each comparison. The string moves in slow motion.
+    const $ = shell(root,'sound-trip',`<div class="st-title"><h3></h3><b class="la-count"></b></div>
+      <div class="st-scene"><div class="st-water">${whale}<i></i><i></i><i></i><span class="st-mum" hidden></span></div>
+      <div class="st-speech"><strong></strong><p></p></div></div>
+      <div class="st-work"></div>
+      <div class="st-end"><div class="st-info" role="status" aria-live="polite"></div><button class="primary st-next" hidden></button></div>
+      <div class="st-muted" hidden>Âm thanh đang tắt. Bấm nút loa ở trên để nghe, hoặc quan sát dây rung.</div>`);
+    const notes=[];let latest;
+    let step=0,heard=new Set(),stopAudio,frame,until,done=false,sounding=false,found=0,pitch=null,force=null;
+    const work=$('.st-work'), next=$('.st-next'),info=$('.st-info'),scene=$('.st-scene');
+    const intro=[
+      ['Vì sao đàn phát ra tiếng?', 'Cá voi con bị lạc mẹ!', 'Em hãy gảy đàn để giúp mình gọi mẹ. Chạm vào dây đàn, nhìn xem dây chuyển động thế nào và lắng nghe nhé!'],
+      ['Vì sao có tiếng cao, tiếng trầm?', 'Gảy thử cả hai dây.', 'Gảy hai dây với cùng một lực. Dây nào phát ra tiếng cao hơn?'],
+      ['Vì sao có tiếng to, tiếng nhỏ?', 'Thử gảy cùng một dây theo hai cách.', 'Giữ nguyên nốt đàn. Gảy nhẹ rồi gảy mạnh, xem khi nào dây bật ra xa hơn.'],
+      ['Chơi hai nốt để gọi mẹ', 'Nốt 1 · Tiếng cao và nhỏ', 'Chọn dây đàn và cách gảy để chơi đúng tiếng gọi của cá voi con.']
+    ];
+    const peg=x=>`<circle cx="${x}" cy="40" r="11" fill="#6b3526"/><circle cx="${x}" cy="38" r="9" fill="#ffcb50" stroke="#7b3a22" stroke-width="2"/><circle cx="${x-2}" cy="36" r="3" fill="#fff2af"/>`;
+    function wire(i,label,sub){
+      return `<button type="button" class="st-wire" data-wire="${i}">
+      <span class="st-bar"><svg viewBox="0 0 340 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M25 40H315" stroke="#ffcfa7" opacity=".65" stroke-width="2" stroke-dasharray="6 6"/>
+      <path class="st-string" d="M25 40Q170 40 315 40" stroke="#fff4ad" stroke-linecap="round" stroke-width="5" fill="none"/>
+      ${peg(24)}${peg(316)}</svg></span>
+      <span class="st-label">${speaker}<b>${label}</b></span><small>${sub}</small></button>`
     }
-    function change() { if(locked) return; redraw(); play(read()); }
-    [0,1].forEach(i => $('#la-dial'+i).oninput=change);
-    $('.la-dials').onclick = e => {
-      const button = e.target.closest('button');
-      if(!button || locked) return;
-      $('#la-dial'+button.dataset.axis).value = button.dataset.value;
-      change();
-    };
-    $('.la-sample').onclick = () => play(goals[round]);
-    $('.la-mine').onclick = () => play(read());
-    $('.la-call').onclick = () => {
-      if(locked) return;
-      if(!goals[round].every((v,i)=>v===read()[i])) {
-        api.sfx('bad'); redraw();
-        if(!document.documentElement.classList.contains('calm')) $('.la-foot span').animate?.([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240});
+    function quiet(){
+      cancelAnimationFrame(frame);clearTimeout(until);stopAudio?.();stopAudio=null;sounding=false;
+      work.querySelectorAll('.st-string').forEach(p=>p.setAttribute('d','M25 40Q170 40 315 40'));
+      work.querySelectorAll('.ringing').forEach(b=>b.classList.remove('ringing'));scene.classList.remove('st-playing');
+    }
+    function hear(node,high,strong,ms){
+      quiet();sounding=true;
+      const hz=high===null?330:high?440:220;
+      latest=api.renderNote(hz, strong===null ? .085 : strong ? .145 : .024,ms/1000);
+      stopAudio=api.playNote(latest);
+      node?.classList.add('ringing');scene.classList.add('st-playing');
+      const line=node?.querySelector('.st-string'),begin=performance.now();
+      const span=strong===null?21:strong?32:9,cycles=high===null?2.8:high?3.8:1.9;
+      function animate(t){
+        if(!line||!sounding)return;
+        const k=Math.max(0,t-begin)/ms;
+        const h=span*2*Math.sin(2*Math.PI*cycles*(t-begin)/1000)*(1-.52*Math.min(1,k));
+        line.setAttribute('d',`M25 40Q170 ${40+h} 315 40`);
+        frame=requestAnimationFrame(animate);
+      }
+      if(line&&!document.documentElement.classList.contains('calm'))frame=requestAnimationFrame(animate);
+      until=setTimeout(()=>{quiet();if(step===0)finishFirst(false)},ms);
+    }
+    function say(text,ok=false){
+      info.innerHTML=text;info.classList.toggle('st-learned',ok);
+    }
+    function proceed(label){
+      next.textContent=label+' →';next.hidden=false;
+    }
+    function finishFirst(touched){
+      quiet();
+      $('.st-label b').textContent='Gảy lại';
+      $('.st-wire small').textContent='Dây đứng yên · Không còn tiếng';
+      say(`<b>${touched?'Em đã chặn dây!':'Dây đã ngừng rung.'}</b> Dây rung thì phát ra tiếng. Khi dây ngừng rung, tiếng đàn cũng tắt.`,true);
+      proceed('Thử hai dây');
+    }
+    function learn(i,node){
+      if(step===0){
+        if(sounding){finishFirst(true);return}
+        hear(node,null,null,5200);
+        $('.st-label b').textContent='Chặn dây';
+        $('.st-wire small').textContent='Dây đang rung · Có tiếng đàn';
+        say('Dây đang rung! <b>Chạm lại vào dây để chặn nó.</b> Tiếng đàn có còn không?');if(next.hidden===false)next.hidden=true;
         return;
       }
-      locked = true;
-      $('.la-call').disabled = true;
-      [0,1].forEach(i => $('#la-dial'+i).disabled=true);
-      $('.la-foot span').textContent = ['Cá voi đã nghe thấy em!','Cá voi vẫy đuôi rồi!','Ba tiếng gọi, ba lần hồi âm!'][round];
-      $('.la-sea').classList.add('la-hop'); api.burst($('.la-whale')); api.sfx('good');
-      timer = setTimeout(() => {
-        if(round===2) return api.win();
-        round++; locked = false; $('.la-call').disabled=false;
-        [0,1].forEach(i => $('#la-dial'+i).disabled=false);
-        $('.la-sea').classList.remove('la-hop'); redraw(); play(goals[round]);
-      },850);
+      if(step===1||step===2){
+        const speed=step===1;
+        hear(node,speed?i:null,speed?null:i,1700);
+        heard.add(i);node.classList.add('st-tried');
+        const result=speed?(i?'Rung nhanh → Tiếng cao':'Rung chậm → Tiếng trầm'):(i?'Gảy mạnh → Tiếng to':'Gảy nhẹ → Tiếng nhỏ');
+        node.querySelector('small').textContent=result;
+        if(heard.size===1){
+          say(`<b>${result}.</b> ${speed?'Gảy dây còn lại để nghe điểm khác nhau.':'Thử cách gảy còn lại. Độ cao có đổi không?'}`);
+        }else{
+          say(speed?'<b>Tần số</b> là số lần dây rung trong một giây. Rung nhanh hơn thì tiếng cao hơn, rung chậm hơn thì tiếng trầm hơn.':'<b>Biên độ</b> cho biết dây lệch xa nhất bao nhiêu so với lúc đứng yên. Gảy mạnh hơn cho tiếng to hơn, nhưng nốt đàn vẫn cao như cũ.',true);
+          proceed(speed?'Thử gảy mạnh, nhẹ':'Gọi mẹ cá voi');
+        }
+      }
+    }
+    function render(){
+      quiet();heard.clear();next.hidden=true;
+      const [title,lead,text]=intro[step];
+      $('.st-title h3').textContent=title;$('.la-count').textContent=`Bước ${step+1}/4`;
+      $('.st-speech strong').textContent=lead;$('.st-speech p').textContent=text;
+      if(step<3){
+        const labels=[['Gảy dây đàn'],['Dây rung chậm','Dây rung nhanh'],['Gảy nhẹ','Gảy mạnh']][step];
+        work.innerHTML=`<div class="st-deck">${labels.map((l,i)=>wire(i,l,step?'Chạm để nghe':'Chạm vào đây để thử')).join('')}</div><div class="st-slow">Hình dây rung được chiếu chậm để em dễ quan sát.</div>`;
+        say(['<b>Nhìn và nghe</b> · Dây đang đứng yên. Em có nghe tiếng đàn không?', 'Gảy từng dây. Em có thể gảy lại bao nhiêu lần cũng được.','So sánh tiếng to và tiếng nhỏ trên cùng một nốt đàn.'][step]);
+      }else{
+        work.innerHTML=`<div class="st-compose">${[['Chọn dây','Rung chậm','Rung nhanh'],['Cách gảy','Gảy nhẹ','Gảy mạnh']].map((row,k)=>`<div><b>${row[0]}</b><div>${row.slice(1).map((v,i)=>`<button data-pick-note="${k}-${i}" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>
+        <div class="st-actions"><button class="secondary st-example">${speaker} Nghe mẫu</button><button class="primary st-send" disabled>Gảy đàn</button></div>`;
+        say('Em chọn một dây và một cách gảy, rồi bấm <b>Gảy đàn</b>.');
+      }
+      if(step>0){$('.st-title h3').tabIndex=-1;$('.st-title h3').focus({preventScroll:true});if($('.st-title').getBoundingClientRect().top<0)$('.st-title').scrollIntoView({block:'start'})}
+    }
+    function choose(btn){
+      if(done)return;
+      const [key,value]=btn.dataset.pickNote.split('-').map(Number);
+      if(key===0)pitch=value;else force=value;
+      btn.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      $('.st-send').disabled=pitch===null||force===null;
+      say(pitch===null?'Chọn thêm một dây đàn nhé.':force===null?'Em muốn gảy nhẹ hay mạnh?':'Gảy thử để nghe tiếng em vừa tạo.');
+    }
+    function send(){
+      if(done||pitch===null||force===null)return;
+      hear(null,pitch,force,1050);
+      const outcome=`Tiếng vừa rồi ${pitch?'cao':'trầm'} và ${force?'to':'nhỏ'}.`;
+      if(pitch!==1-found||force!==found){
+        const clue=pitch!==1-found?(found?'Muốn tiếng trầm, thử dây rung chậm hơn.':'Muốn tiếng cao, thử dây rung nhanh hơn.'):(found?'Muốn tiếng to, hãy gảy mạnh hơn.':'Muốn tiếng nhỏ, hãy gảy nhẹ hơn.');
+        say(`<b>${outcome}</b> ${clue}`);return;
+      }
+      notes.push(latest);api.burst($('.la-whale'));found++;
+      if(found===1){
+        say('<b>Đúng nốt đầu rồi!</b> Dây rung nhanh cho tiếng cao. Gảy nhẹ cho tiếng nhỏ.',true);
+        $('.st-speech strong').textContent='Nốt 2 · Tiếng trầm và to';
+        $('.st-speech p').textContent='Mẹ đang đến gần. Chơi nốt cuối để mẹ tìm thấy cá voi con!';
+        $('.st-send').textContent='Gọi mẹ';
+      }else{
+        done=true;
+        const clip=new Float32Array(notes[0].length+notes[1].length+3307);
+        clip.set(notes[0]);clip.set(notes[1],notes[0].length+3307);
+        work.innerHTML=`<div class="st-record"><div><b>Giữ lại tiếng đàn bằng cách nào?</b><p>Máy đã lưu hai nốt em vừa chơi thành dữ liệu số. Đĩa CD cũng lưu âm thanh bằng các số 0 và 1.</p></div><button class="secondary st-replay">${speaker} Nghe lại</button></div>`;
+        $('.st-replay').onclick=()=>{
+          quiet();stopAudio=api.playNote(clip);scene.classList.add('st-playing');
+          $('.st-replay').textContent='Nốt cao, nhỏ';
+          until=setTimeout(()=>{ $('.st-replay').textContent='Nốt trầm, to';until=setTimeout(()=>{quiet();$('.st-replay').innerHTML=speaker+' Nghe lại'},1050) },1200);
+        };
+        $('.st-mum').hidden=false;$('.st-mum').innerHTML=whale.replaceAll('la-ocean','st-mother');
+        scene.classList.add('st-together');
+        $('.st-speech strong').textContent='Hai mẹ con gặp nhau rồi!';
+        $('.st-speech p').textContent='Em đã chơi được cả tiếng cao mà nhỏ và tiếng trầm mà to.';
+        say('<b>Nhớ nhé!</b> Tần số quyết định tiếng cao hay trầm. Biên độ lớn hơn thường làm tiếng to hơn.',true);
+        proceed('Bay qua mây');
+      }
+    }
+    work.onclick=e=>{
+      const b=e.target.closest('button');if(!b||b.disabled||done)return;
+      if(b.dataset.wire!=null)learn(+b.dataset.wire,b);
+      else if(b.dataset.pickNote!=null)choose(b);
+      else if(b.matches('.st-example'))hear(null,1-found,found,1100);
+      else if(b.matches('.st-send'))send();
     };
-    redraw();
-    return () => clearTimeout(timer);
+    next.onclick=()=>{if(step===3&&done)api.win();else if(step<3){step++;render()}};
+    function sync(){ $('.st-muted').hidden=api.audible();if(!api.audible()&&sounding&&step===0)finishFirst(false); }
+    document.addEventListener('sound-switch',sync);render();sync();
+    return ()=>{quiet();document.removeEventListener('sound-switch',sync)};
   };
+
 
   const monitor = () => `<svg viewBox="0 0 112 104" aria-hidden="true" class="la-monitor">
     <g stroke="#132e53" stroke-width="3.7" stroke-linejoin="round">
@@ -110,13 +192,14 @@
     </g></svg>`;
   labs[2] = (root, api) => {
     const $ = shell(root,'logic',`
-      <div class="la-head"><strong>Bật cả 4 máy. Mỗi công tắc đảo trạng thái các máy ghi trên nút.</strong><b class="la-count"></b></div>
+      <div class="la-head"><strong>Bật đủ 4 máy cùng lúc để nối điện cho đảo.</strong><b class="la-count"></b></div>
+      <p class="la-why">Chạm nút để đổi trạng thái của các máy ghi trên đó. <b>Bật = Đúng</b>, <b>tắt = Sai</b>.</p>
       <div class="la-room">
         <div class="la-terminals">${repeat(4,i=>`<div class="la-terminal" data-pc="${i}">${monitor()}<span></span></div>`)}</div>
         <div class="la-equation"><b>VÀ</b><span></span></div>
       </div>
       <div class="la-switches">${repeat(4,i=>`<button type="button" data-switch="${i}">${icon('<path d="M12 3v9m-5-6a8.4 8.4 0 1 0 10 0"/>')}<span>Máy ${i+1}${i<3?' + '+(i+2):''}</span></button>`)}</div>
-      <div class="la-foot"><button type="button" class="secondary la-undo" aria-label="Xếp lại máy">${retry}</button><span role="status">Nhấn lại một nút để đảo ngược.</span><button type="button" class="secondary la-help">${light} Gợi ý</button></div>`);
+      <div class="la-foot"><button type="button" class="secondary la-undo" aria-label="Xếp lại máy">${retry}</button><span role="status">Máy 1 và 2 đang tắt. Thử nút “Máy 1 + 2”!</span><button type="button" class="secondary la-help">${light} Gợi ý</button></div>`);
     const puzzles = [[0,0,1,1],[0,1,0,1],[1,0,1,1]];
     let n=0, state=puzzles[0].slice(), locked=false, timer;
     const message = text => $('.la-foot span').textContent = text;
@@ -125,9 +208,9 @@
       state.forEach((v,i)=>{
         const pc = $('[data-pc="'+i+'"]');
         pc.classList.toggle('la-on',!!v);
-        pc.lastElementChild.textContent = (i+1)+' · '+(v?'Đúng':'Sai');
+        pc.lastElementChild.textContent = (i+1)+' · '+(v?'Bật':'Tắt');
       });
-      $('.la-equation span').textContent = state.every(Boolean) ? 'Đúng! Cả 4 máy đều bật.' : 'Sai · '+state.filter(Boolean).length+'/4 máy đang bật';
+      $('.la-equation span').textContent = state.every(Boolean) ? 'Đúng · Cả 4 máy đều bật!' : 'Sai · Mới bật '+state.filter(Boolean).length+'/4 máy';
       $('.la-room').classList.toggle('la-charged',state.every(Boolean));
     }
     function highlight(i) {
@@ -143,7 +226,8 @@
         paint();
         if(!state.every(Boolean)) {
           api.sfx('tap');
-          message('Còn '+state.filter(v=>!v).length+' máy đang tắt.');
+          const off = state.map((v,j)=>v?null:j+1).filter(Boolean);
+          message('Máy '+off.join(', ')+' còn tắt. Phép VÀ cần cả 4 máy cùng bật.');
           return;
         }
         locked=true; api.sfx('good'); api.burst($('.la-equation'));
@@ -151,7 +235,7 @@
         timer = setTimeout(()=>{
           if(n===2) return api.win();
           state = puzzles[++n].slice(); locked=false;
-          message('Mạch mới! Thử bật từ trái sang phải.'); paint();
+          message('Bật là Đúng, tắt là Sai. Thử bật máy đầu tiên còn tắt.'); paint();
         },1050);
       };
     });
@@ -170,7 +254,8 @@
     const pattern = ['01100110','11111111','11111111','11111111','01111110','00111100','00011000','00000000'];
     const targets = [[2,3],[5,0],[7,2],[1,4],[4,6]];
     const $=shell(root,'pixels',`
-      <div class="la-head"><strong>Thắp 5 đèn còn thiếu trên mặt dây chuyền imagiCharm.</strong><b class="la-count"></b></div>
+      <div class="la-head"><strong>Tìm 5 ô còn thiếu để thắp sáng trái tim imagiCharm.</strong><b class="la-count"></b></div>
+      <p class="la-why">Chạm ô đúng <b>cột</b> và <b>hàng</b> trên bảng 8 × 8. Cả hai đều đếm từ <b>0</b>.</p>
       <div class="la-workbench">
        <div class="la-chip">
         <div class="la-matrix"><i></i>${repeat(8,x=>`<b data-x="${x}">${x}</b>`)}
@@ -178,8 +263,9 @@
        </div>
        <div class="la-directions">
          <div class="la-target"><span>Cột <b></b></span><span>Hàng <b></b></span></div>
+         <div class="la-live" aria-hidden="true">Ô cần tìm <b>(2, 3)</b></div>
          <div class="la-collect" aria-hidden="true">${repeat(5,()=>'<i></i>')}</div>
-         <p role="status">Đếm từ 0. Tìm cột ở mép trên, rồi dò xuống đúng hàng.</p>
+         <p role="status">Tìm số 2 ở mép trên rồi dò xuống hàng 3 ở mép trái.</p>
          <button type="button" class="secondary la-guide">${light} Chỉ đường</button>
        </div>
       </div>`);
@@ -204,14 +290,27 @@
       $('.la-count').textContent = index+'/5 đèn';
       $('.la-target span:first-child b').textContent=x;
       $('.la-target span:last-child b').textContent=y;
+      $('.la-live').textContent='Ô cần tìm ('+x+', '+y+')';
+      $('.la-matrix').querySelectorAll('.la-goal-axis').forEach(el=>el.classList.remove('la-goal-axis'));
+      $('[data-x="'+x+'"]').classList.add('la-goal-axis');
+      $('[data-y="'+y+'"]').classList.add('la-goal-axis');
     }
     $('.la-guide').onclick=()=>{ if(locked)return; guide(true); api.sfx('tap'); tip('Chạm vào ô ở giao điểm hai đường sáng nhé.'); };
     pattern.forEach((row,y)=>[...row].forEach((value,x)=>{
       const b=cell(x,y);
+      const preview = () => {
+        if(locked) return;
+        $('.la-live').textContent='Ô em chọn ('+x+', '+y+')';
+        $('.la-matrix').querySelectorAll('.la-my-axis').forEach(el=>el.classList.remove('la-my-axis'));
+        $('[data-x="'+x+'"]').classList.add('la-my-axis');
+        $('[data-y="'+y+'"]').classList.add('la-my-axis');
+      };
+      b.onpointerenter=b.onfocus=preview;
       const missing = targets.some(([u,v])=>x===u&&y===v);
       if(value==='1'&&!missing) b.classList.add('la-active-led');
       b.onclick=()=>{
         if(locked)return;
+        preview();
         const [tx,ty]=targets[index];
         if(x!==tx||y!==ty) {
           const direction = x!==tx ? (x<tx?'sang phải':'sang trái') : (y<ty?'xuống dưới':'lên trên');
@@ -229,7 +328,8 @@
           $('.la-matrix').classList.add('la-heartbeat'); $('.la-guide').disabled=true;
           timer=setTimeout(()=>api.win(),1100);
         } else {
-          tip('Đúng tọa độ! Tìm ô tiếp theo nhé.'); nextTarget();
+          $('.la-matrix').querySelectorAll('.la-my-axis').forEach(el=>el.classList.remove('la-my-axis'));
+          tip('Đúng rồi! ('+x+', '+y+') là cột '+x+', hàng '+y+'. Tìm ô mới nhé!'); nextTarget();
         }
       };
       b.onkeydown = e => {
@@ -265,7 +365,8 @@
   const heart='0101011111111110111000100';
   labs[4] = (root,api) => {
     const $ = shell(root,'stepper',`
-      <div class="la-head"><strong>Lắc micro:bit 8 lần để đưa rô-bốt về đích.</strong><b class="la-count">0/8 bước</b></div>
+      <div class="la-head"><strong>Đưa rô-bốt đi 8 bước đến lá cờ đỏ.</strong><b class="la-count">0/8 bước</b></div>
+      <p class="la-why">Bấm <b>Lắc +1</b> hoặc phím cách để giả lập một lần lắc micro:bit.</p>
       <div class="la-trail">${hills}<div class="la-track">${repeat(9,()=>'<i></i>')}</div>${runner}</div>
       <div class="la-run-ui">
         <div class="la-device">
@@ -278,7 +379,7 @@
           <div class="la-beat-controls"><button type="button" class="primary la-shake">${icon('<path d="M4 5 1 8l3 3M20 13l3 3-3 3M8 6v12q0 2 2 2h4q2 0 2-2V6q0-2-2-2h-4Q8 4 8 6Z"/>')} Lắc +1</button>
           <button type="button" class="secondary la-tempo" aria-pressed="false">Bật nhịp</button></div>
           <div class="la-meter" hidden><i></i><b></b></div>
-          <p role="status">Nhấn Lắc hoặc phím cách. Mỗi lần cảm biến nhận chuyển động, số bước tăng 1.</p>
+          <p role="status">Khi cảm biến phát hiện một lần lắc, rô-bốt đi 1 bước. Xem số bước trên bảng đèn nhé!</p>
         </div>
       </div>
       <div class="la-keys">Nút A hiện trái tim · Nút B hiện số bước · Bảng đèn 5 × 5</div>`);
@@ -312,7 +413,7 @@
         $('.la-device').animate([{transform:'rotate(0)'},{transform:'rotate(-7deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:240});
         $('.la-runner').animate([{bottom:'15%'},{bottom:'29%'},{bottom:'15%'}],{duration:295});
       }
-      getStatus((onBeat?'Đúng nhịp! ':'')+'Số bước tăng từ '+(steps-1)+' lên '+steps+'. '+(rhythm?'Trúng nhịp '+bonus+' lần.':''));
+      getStatus((onBeat?'Đúng nhịp! ':'')+'Biến số bước tăng thêm 1. '+(steps-1)+' + 1 = '+steps+'. '+(rhythm?'Trúng nhịp '+bonus+' lần.':'Còn '+(8-steps)+' bước nữa!'));
       if(steps===8) {
         stopBeat(); $('.la-shake').disabled=true; $('.la-tempo').disabled=true;
         getStatus('Về đích rồi! Cảm biến đã nhận đủ 8 lần lắc.'+(rhythm?' Trúng nhịp '+bonus+' lần.':''));
@@ -333,5 +434,3 @@
     return () => { document.removeEventListener('keydown',handleKey); clearTimeout(timer); stopBeat(); };
   };
 })();
-
-

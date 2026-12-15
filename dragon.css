@@ -30,6 +30,10 @@
   font-weight: 950;
 }
 .dr-objective p { font-size: 15px; margin: 0; font-weight: 750; }
+.dr-objective p strong { color: #6541aa; font-weight: 950; }
+.dr-objective p span { display: block; margin-top: 3px; font-weight: 900; color: #115c69; }
+.dr-off-goal { padding-left: 8px; border-left: 1px solid #bba8fa99; }
+.dr-off-goal b { margin-left: 3px; color: #ffdc65; font-weight: 950; }
 .dr-world {
   position: relative;
   overflow: hidden;

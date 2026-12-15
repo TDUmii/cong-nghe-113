@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const map=$('#atlas'), play=$('#play'), panel=$('#panel');
 const names=['','Âm thanh','Logic','Robot & LED','micro:bit','Sáng tạo','Săn ma AR','Sở thú VR','Cổng Rồng'];
-const missions=['','Gọi cá voi','Đánh thức 4 máy','Thắp sáng trái tim','Đua bước chân','Sân khấu Gấu Đỏ','Biệt đội bắt ma','Chào bạn ở sở thú','Mở cổng cho Rồng Mây'];
+const missions=['','Giúp cá voi con gọi mẹ','Đánh thức 4 máy','Thắp sáng trái tim','Đua bước chân','Sân khấu Gấu Đỏ','Biệt đội bắt ma','Chào bạn ở sở thú','Mở cổng cho Rồng Mây'];
 const fromTo=[[],[0,1,2,3],[4,5,6,7,8],[9,10,11],[12,13,14],[15],[16,17],[18,19],[]];
 const symbols={
  coat:'<path d="M7 3Q12 9 17 3l6 4-3 5-3-2v11H7V10l-3 2-3-5Z" fill="#69dca9"/>',
@@ -62,6 +62,29 @@ function tone(hz,duration=.16,gain=.2,delay=0,type='sine'){
  vol.gain.exponentialRampToValueAtTime(.0001,t+duration);
  osc.connect(vol).connect(audio.destination);osc.start(t);osc.stop(t+duration+.02);
  osc.onended=()=>{vol.disconnect();osc.disconnect()};
+}
+// Store the waveform of the two successful plucks in memory, without accessing a microphone.
+function renderNote(hz,level,duration){
+ const samples=new Float32Array(Math.round(22050*duration));
+ for(let j=0;j<samples.length;j++){
+  const time=j/22050,phase=time*hz*Math.PI*2;
+  const env=Math.min(1,time/.012)*Math.exp(-1.3*time/duration)*Math.min(1,(duration-time)/.125);
+  samples[j]=level*env*(Math.sin(phase)+.22*Math.sin(2*phase)+.075*Math.sin(3*phase));
+ }
+ return samples;
+}
+function playNote(samples){
+ if(!state.sound||document.hidden)return;
+ initAudio();if(!audio)return;
+ const ctx=audio,buffer=ctx.createBuffer(1,samples.length,22050),src=ctx.createBufferSource(),vol=ctx.createGain();
+ buffer.copyToChannel(samples,0);src.buffer=buffer;
+ src.connect(vol).connect(ctx.destination);src.start();
+ src.onended=()=>{vol.disconnect();src.disconnect()};
+ return ()=>{
+  if(ctx.state==='closed')return;
+  vol.gain.setTargetAtTime(.00001,ctx.currentTime,.005);
+  src.stop(ctx.currentTime+.035);
+ };
 }
 function sfx(id){
  const notes={tap:[590],good:[523,659,784],bad:[330,260],win:[523,659,784,1047,1318]};
@@ -139,16 +162,16 @@ function home(){
 function openGame(id,replay=false){
  if(!map.hidden)mapScroll=window.scrollY;
  if(panel.open)panel.close();
- if(!replay&&id<8&&state.lab.includes(id)&&!state.wins.includes(id)){quizStart(id,false);return}
+ if(!replay&&id<8&&(id!==1||state.soundLesson===3)&&state.lab.includes(id)&&!state.wins.includes(id)){quizStart(id,false);return}
  stopGame();activeLab=id;const ticket=playGeneration;
  if(!state.wins.includes(id))state.active=id;save();
  screen(id,`<div class="game-body" id="lab"></div>`,'lab-screen');
  cleanup=window.labs[id]($('#lab'),{
-  sfx,tone,burst,hero:heroPath(),startStage:replay||state.wins.includes(8)?1:state.stage,
+  sfx,tone,burst,renderNote,playNote,audible:()=>state.sound,hero:heroPath(),startStage:replay||state.wins.includes(8)?1:state.stage,
   stage:n=>{if(ticket===playGeneration){state.stage=n;save()}},
   win:()=>{
    if(ticket!==playGeneration)return;
-   add(state.lab,id);save();sfx('good');
+   if(id===1)state.soundLesson=3;add(state.lab,id);save();sfx('good');
    if(id===8){complete(id);return}
    quizStart(id,state.wins.includes(id));
   }
@@ -195,6 +218,28 @@ function quizStart(id,replay=false,reviewIds=null){
  round={id,ids,practice:!!reviewIds,replay,idx:0,locked:false,right:0,wrong:false};
  ask();
 }
+const clues=[
+ 'Nhớ lại lúc em chặn dây đàn. Khi tiếng tắt, dây còn rung không?',
+ 'Tiếng bổng là tiếng cao. Hãy nhớ lại dây nào rung nhiều lần hơn trong một giây.',
+ 'Khi em gảy mạnh hơn, dây bật ra xa hơn. Độ lệch lớn nhất gọi là biên độ.',
+ 'Đĩa than có rãnh. Đĩa CD lưu âm thanh theo cách máy tính đọc được.',
+ 'Hãy hình dung một chiếc hộp có tên “điểm”. Em có thể đổi con số trong hộp.',
+ 'Hãy giơ hai ngón tay rồi giơ thêm một ngón.',
+ 'Câu “máy đang bật” có đúng với chiếc máy đang tắt không?',
+ 'Đảo chỉ có điện khi tất cả các máy đều bật cùng lúc.',
+ 'Đếm từng lượt bằng ngón tay. Bắt đầu từ 0, mỗi lượt tiến một bước.',
+ 'Em có thể đeo thiết bị nào trên cổ tay khi chạy?',
+ 'Bảng đèn trên đảo có các cột từ 0 đến 7. Hãy đếm cả cột số 0.',
+ 'Khi vẽ trái tim, em tìm cột trước, rồi tìm hàng.',
+ 'Nhà sáng chế quan sát cánh chim để nghĩ cách làm máy bay. Đó là phỏng sinh học.',
+ 'Cảm biến chuyển động giúp bo mạch biết nó đang chuyển động.',
+ 'Nhớ lại con số ở bước thứ hai rồi xem nó thay đổi thế nào ở bước thứ ba.',
+ 'Hãy tưởng tượng mình vừa bước lên sân khấu gặp khán giả.',
+ 'Căn phòng vẫn là phòng thật, chỉ chú mèo được thêm vào.',
+ 'Em thử đếm từ 1 đến 3. Số nào xuất hiện khi em đếm?',
+ 'Mọi thứ trong sở thú đều được mô phỏng, kể cả khung cảnh xung quanh.',
+ 'Ở sở thú, con vật cất tiếng ngay khi em thực hiện thao tác nào?'
+];
 function ask(){
  const {ids,idx,id,practice}=round;const qid=ids[idx],q=questions[qid];
  const full=practice?ids:fromTo[id],pos=full.indexOf(qid);
@@ -206,7 +251,7 @@ function ask(){
   ${q[1].map((txt,i)=>`<button data-answer="${i}" class="choice"><span class="float-wrap">${balloon(i)}<span class="answer"><i>${i+1}</i>${txt}</span></span></button>`).join('')}
   <img class="flyer" src="${heroPath()}" alt="">
   </div></div>
-  <div class="verdict" role="status"><p>Chạm vào khinh khí cầu mang câu trả lời của em.</p></div>
+  <div class="verdict" role="status"><p>Chọn khinh khí cầu mang câu trả lời của em.</p><button class="secondary" data-act="clue">Mây gợi ý</button></div>
  </div>`,'quiz-screen',practice?'Bay thử cùng Mây':'Bay qua mây');
 }
 function answer(value,btn){
@@ -247,7 +292,7 @@ function complete(id){
  if(id===8)state.stage=1;
  save();
  const all=state.wins.length===8;
- const learnt=['','Rung nhanh hơn tạo âm cao hơn. Rung mạnh hơn thường tạo âm to hơn.','Khi cả 4 máy cùng bật, phép VÀ mới cho kết quả Đúng.','Em đã thắp đèn bằng tọa độ trên bảng 8 × 8.','Cảm biến phát hiện chuyển động. Biến bước chân ghi lại từng bước.','Các lệnh chạy theo thứ tự nên Gấu Đỏ đã chào đúng lúc.','Trong trò chơi, mỗi lần chạm ma, điểm tăng ngẫu nhiên từ 1 đến 3.','Sự kiện nhấp chuột đã giúp từng con vật cất lời chào.','Nhờ biến, điều kiện và vòng lặp, em đã mở cổng đưa Mây về nhà!'];
+ const learnt=['','Dây rung mới phát ra tiếng. Tần số càng cao, tiếng càng cao. Biên độ càng lớn, tiếng thường càng to.','Khi cả 4 máy cùng bật, phép VÀ mới cho kết quả Đúng.','Em đã thắp đèn bằng tọa độ trên bảng 8 × 8.','Cảm biến phát hiện chuyển động. Biến bước chân ghi lại từng bước.','Các lệnh chạy theo thứ tự nên Gấu Đỏ đã chào đúng lúc.','Trong trò chơi, mỗi lần chạm ma, điểm tăng ngẫu nhiên từ 1 đến 3.','Sự kiện nhấp chuột đã giúp từng con vật cất lời chào.','Nhờ biến, điều kiện và vòng lặp, em đã mở cổng đưa Mây về nhà!'];
  resultScreen(id,all?'Nhà thám hiểm Đảo Rồng':id===8?'Cổng sao đã mở!':`Đảo ${id} tỏa sáng!`,all?'Em đã thu đủ 8 ngôi sao và mở cổng cho Mây về nhà!':learnt[id],false,fresh);
 }
 function resultScreen(id,title,msg,practice,fresh=false){
@@ -300,7 +345,7 @@ function changeSound(){
  });
  if(!state.sound){if(audio){audio.close().catch(()=>{});audio=null}}
  else{initAudio();sfx('tap')}
- music();save();
+ music();save();document.dispatchEvent(new Event('sound-switch'));
 }
 const missed=()=>Object.keys(state.first).filter(k=>!state.first[k]).map(Number);
 function stats(){
@@ -362,6 +407,7 @@ document.addEventListener('click',event=>{
   case 'reset':reset();break;
   case 'restart':openGame(activeLab,true);break;
   case 'replay':openGame(+d.id,true);break;
+  case 'clue':if(round&&!round.locked){const hint=$('.verdict');hint.classList.add('hint');hint.textContent=clues[round.ids[round.idx]]}break;
   case 'qnext':quizNext();break;
   case 'practice':quizStart(0,true,questions.map((q,i)=>i));break;
   case 'missed':quizStart(0,true,missed());break;
@@ -380,4 +426,3 @@ panel.addEventListener('click',e=>{
 let folded=[];
 window.addEventListener('beforeprint',()=>{folded=$$('#panel details:not([open])');folded.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
-
