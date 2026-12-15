@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1cbbdf">
+<meta name="description" content="Cùng Rồng Mây vượt 8 hòn đảo, gọi cá voi, thắp đèn LED và lập trình mở cổng sao. Trò chơi ôn tập Công nghệ 113.">
+<title>Đảo Rồng • Công nghệ 113</title>
+<link rel="icon" type="image/svg+xml" href="assets/rong.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="labs-a.css">
+<link rel="stylesheet" href="labs-b.css">
+<link rel="stylesheet" href="dragon.css">
+<script defer src="data.js"></script>
+<script defer src="labs-a.js"></script>
+<script defer src="labs-b.js"></script>
+<script defer src="dragon.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="app">
+<section class="atlas" id="atlas" aria-label="Bản đồ Đảo Rồng">
+  <div class="sea-sky" aria-hidden="true"></div>
+  <img class="shore shore-a" alt="" src="assets/bo.svg">
+  <img class="shore shore-b" alt="" src="assets/bo.svg">
+  <img class="ship" alt="" src="assets/thuyen.svg">
+  <div class="sea-glitter" aria-hidden="true"></div>
+  <h1 class="logo" aria-label="Đảo Rồng • Công nghệ 113"><span class="logo-word" aria-hidden="true"><i>Đảo</i> <b>Rồng</b></span><span class="ribbon">Công nghệ 113</span></h1>
+  <nav id="hud" class="hud" aria-label="Công cụ"></nav>
+  <svg class="route" viewBox="0 0 1000 1000" aria-hidden="true" preserveAspectRatio="none"><path class="route-base"/><path class="route-dots"/></svg>
+  <div id="isles"></div>
+  <div id="guide"></div>
+</section>
+<section id="play" hidden aria-label="Khu vui chơi"></section>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"></dialog>
+<div id="fx" aria-hidden="true"></div>
+<div id="notice" role="status"></div>
+<noscript>Em hãy bật JavaScript trên trình duyệt để bắt đầu khám phá Đảo Rồng.</noscript>
+</body>
+</html>
