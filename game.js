@@ -412,3 +412,7 @@ panel.addEventListener('click',e=>{
 let folded=[];
 window.addEventListener('beforeprint',()=>{folded=$$('#panel details:not([open])');folded.forEach(d=>d.open=true)});
 window.addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
+
+// A teacher can share a single island. The map remains one tap away.
+const sharedIsland=new URLSearchParams(location.search).get('dao');
+if(/^[1-8]$/.test(sharedIsland||''))openGame(Number(sharedIsland),true);

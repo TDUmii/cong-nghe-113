@@ -22,3 +22,18 @@ Tám đảo lần lượt giúp học sinh khám phá tiếng đàn, công tắc
 ## Mã nguồn
 
 Trang tĩnh HTML, CSS và JavaScript. Mở tệp `index.html` cùng các thư mục đi kèm hoặc dùng máy chủ web tĩnh. Hình minh họa SVG, phông Baloo 2 và Nunito được lưu tại `assets`. Giấy phép phông chữ nằm trong cùng thư mục. Lời đọc tiếng Việt được tạo trước bằng giọng tổng hợp Microsoft An và lưu dưới dạng MP3 trong `voice`. Trang chỉ tải từng đoạn khi cần.
+
+## Vào thẳng một đảo
+
+Thầy cô có thể gửi riêng một trong các đường dẫn sau để cả lớp bắt đầu cùng một hoạt động. Bấm **Bản đồ** để trở về tám đảo. Vào thẳng một đảo sẽ mở lại trò chơi từ đầu đảo đó và giữ nguyên các sao đã có.
+
+| Đảo | Hoạt động |
+|---|---|
+| [1 · Tiếng đàn](https://tdumii.github.io/cong-nghe-113/?dao=1) | Gảy và chặn dây đàn, gọi mẹ giúp cá voi |
+| [2 · Bật máy](https://tdumii.github.io/cong-nghe-113/?dao=2) | Bật bốn máy và thêm sao vào hộp nhớ |
+| [3 · Đèn trái tim](https://tdumii.github.io/cong-nghe-113/?dao=3) | Tìm ô theo cột và hàng |
+| [4 · Đếm bước](https://tdumii.github.io/cong-nghe-113/?dao=4) | Giúp rô-bốt đi tới cờ đỏ |
+| [5 · Gấu Đỏ](https://tdumii.github.io/cong-nghe-113/?dao=5) | Xếp lệnh chào, chờ và tạm biệt |
+| [6 · Tìm ma AR](https://tdumii.github.io/cong-nghe-113/?dao=6) | Nhìn căn phòng trước và sau khi thêm hình ảo |
+| [7 · Sở thú VR](https://tdumii.github.io/cong-nghe-113/?dao=7) | Chạm vào từng bạn thú trong thế giới ảo |
+| [8 · Cổng Rồng](https://tdumii.github.io/cong-nghe-113/?dao=8) | Xếp lệnh để Mây mở cổng và về nhà |

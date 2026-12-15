@@ -44,8 +44,10 @@ const speechKit=(()=>{
    const r=pointTo.getBoundingClientRect();
    const wire=pointTo.querySelector('.st-bar')?.getBoundingClientRect();
    const central=pointTo.matches('.la-led,.lb-spirit,.lb-animal');
-   const x=Math.max(17,Math.min(innerWidth-19,wire?wire.left+wire.width*.68:central?r.left+r.width*.62:r.right-Math.min(14,r.width*.12)));
-   const y=wire?wire.top+wire.height*.5:central?r.top+r.height*.61:r.bottom-7;
+   const toggle=pointTo.hasAttribute('data-switch');
+   marker.classList.toggle('small-hand',toggle||pointTo.matches('.lb-block,.dr-block,.lb-toggle,.la-shake'));
+   const x=Math.max(17,Math.min(innerWidth-19,wire?wire.left+wire.width*.68:toggle?r.left+r.width*.69:central?r.left+r.width*.62:r.right-Math.min(14,r.width*.12)));
+   const y=wire?wire.top+wire.height*.5:toggle?r.top+12:central?r.top+r.height*.61:r.bottom-7;
    marker.style.left=x+'px';marker.style.top=y+'px';
    marker.classList.toggle('reverse',x>innerWidth-55);
    marker.classList.toggle('upside',y>innerHeight-56);

@@ -280,3 +280,17 @@ button.put-star img{width:34px;filter:drop-shadow(0 1px 0 #be6933)}
  #play .verdict.hint .little-picture{height:78px}
  #play .try-string button{font-size:15px}
 }
+
+@media print{
+ html body dialog.book[open],html body dialog.book[open] *{animation:none!important;transition:none!important;opacity:1}
+ html body dialog.book[open]{translate:none!important;transform:none!important;filter:none!important}
+ html body dialog.book::backdrop{display:none;background:none;backdrop-filter:none}
+ html body dialog.book .manual-body{font-size:11.5pt}
+ html body dialog.book .manual .read p{font-size:11.5pt;line-height:1.4}
+ html body dialog.book .manual .visual{background:#f4fafc}
+ html body dialog.book .manual details{break-inside:avoid-page}
+ html body dialog.book .manual summary{list-style:none;font-size:12pt}
+ html body dialog.book .manual .chapter h3{font-size:16pt;break-after:avoid-page}
+ html body dialog.book .manual .chapter h3+details{break-before:avoid-page}
+}
+#kid-finger.small-hand{width:35px;height:39px}
